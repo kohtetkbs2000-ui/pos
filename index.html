@@ -767,6 +767,7 @@ const Sb={
   },
   phoneNorm(p){let d=String(p||'').replace(/\D/g,'');if(/^959\d{7,9}$/.test(d))d='0'+d.slice(2);else if(/^9\d{7,9}$/.test(d))d='0'+d;return d},
   emailOf(v){v=String(v||'').trim();return v.indexOf('@')>0?v.toLowerCase():this.phoneNorm(v)+'@pos.shop'},
+  async verifyPw(phone,pw){await this.lib();const cl=window.supabase.createClient(this.URL,this.KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});const r=await cl.auth.signInWithPassword({email:this.emailOf(phone),password:pw});if(r.error)return false;try{await cl.auth.signOut({scope:'local'})}catch(x){}return true},
   phoneOf(e){const m=/^(\d+)@pos\.shop$/.exec(String(e||''));return m?m[1]:String(e||'')},
   KEY:'sb_publishable_LJLquuIMRJTiUee_1KN1xQ_06ShRrD6',
   cfg(){let c=null;try{c=JSON.parse(localStorage.getItem(this.K)||'null')}catch(e){}if(c&&c.local)return c;return {url:this.URL,key:this.KEY,email:(c&&c.email)||''}},
@@ -1565,12 +1566,94 @@ const BC={
     try{window.print()}catch(e){toast('ဤနေရာတွင် ပရင့်ထုတ်၍ မရပါ')}
   }
 };
+/* offline fallback decoder (EAN-13 / EAN-8 / UPC-A / Code 128) for devices without BarcodeDetector */
+const BCD={
+  /* one row of grey values -> run lengths, starting with a white run */
+  runs(g){
+    const n=g.length,R=Math.max(8,n>>4),sum=new Float64Array(n+1);let mn=255,mx=0;
+    for(let i=0;i<n;i++){sum[i+1]=sum[i]+g[i];if(g[i]<mn)mn=g[i];if(g[i]>mx)mx=g[i]}
+    if(mx-mn<40)return null;
+    const mid=(mn+mx)/2,out=[];let cur=0,len=0;
+    for(let i=0;i<n;i++){const a=Math.max(0,i-R),b=Math.min(n,i+R+1),t=((sum[b]-sum[a])/(b-a)+mid)/2,d=g[i]<t?1:0;
+      if(d===cur)len++;else{out.push(len);cur=d;len=1}}
+    out.push(len);if(cur===1)out.push(0);
+    return out;
+  },
+  /* difference between measured widths and a pattern of m modules */
+  diff(r,i,p,m){let t=0;for(let k=0;k<p.length;k++)t+=r[i+k];const u=t/m;let e=0;for(let k=0;k<p.length;k++){const d=Math.abs(r[i+k]/u-p[k]);if(d>.75)return 9;e+=d}return e/m},
+  best(r,i,pats,m){let b=-1,be=.2;for(let v=0;v<pats.length;v++){const e=this.diff(r,i,pats[v],m);if(e<be){be=e;b=v}}return b},
+  widths(bits){return bits.match(/0+|1+/g).map(x=>x.length)},
+  ean(r,i,half){
+    const L=this._L||(this._L=BC.EL.map(x=>this.widths(x))),LG=this._LG||(this._LG=L.concat(BC.EG.map(x=>this.widths(x))));
+    const need=3+half*8+5+3;if(i+need>r.length)return null;
+    if(this.diff(r,i,[1,1,1],3)>.3)return null;
+    let j=i+3,code='',par='';
+    for(let k=0;k<half;k++,j+=4){const v=this.best(r,j,half===6?LG:L,7);if(v<0)return null;code+=v%10;par+=v<10?'L':'G'}
+    if(this.diff(r,j,[1,1,1,1,1],5)>.3)return null;j+=5;
+    for(let k=0;k<half;k++,j+=4){const v=this.best(r,j,L,7);if(v<0)return null;code+=v}
+    if(this.diff(r,j,[1,1,1],3)>.3)return null;
+    let wide=0;for(let k=i;k<i+need;k++)wide+=r[k];
+    const quiet=wide/(half*14+11)*4;
+    if(r[i-1]<quiet||(i+need<r.length&&r[i+need]<quiet))return null;
+    if(half===6){const first=BC.EP.indexOf(par);if(first<0)return null;code=first+code}
+    let s=0;for(let k=code.length-2,w=3;k>=0;k--,w=4-w)s+=(+code[k])*w;
+    return (10-s%10)%10===+code[code.length-1]?code:null;
+  },
+  c128(r,i){
+    const P=this._C||(this._C=BC.C128.map(x=>x.split('').map(Number)));
+    const start=this.best(r,i,P.slice(103,106),11);if(start<0)return null;
+    let mod=0;for(let k=i;k<i+6;k++)mod+=r[k];mod/=11;
+    if(r[i-1]<mod*5)return null;
+    const vals=[103+start];let j=i+6;
+    for(;;j+=6){
+      if(j+7<=r.length&&this.diff(r,j,P[106],13)<.2)break;
+      if(j+6>r.length||vals.length>60)return null;
+      const v=this.best(r,j,P.slice(0,106),11);if(v<0)return null;vals.push(v);
+    }
+    if(j+7<r.length&&r[j+7]<mod*5)return null;
+    if(vals.length<3)return null;
+    const check=vals.pop();let sum=vals[0];for(let k=1;k<vals.length;k++)sum+=vals[k]*k;
+    if(sum%103!==check)return null;
+    let set='ABC'[vals[0]-103],shift=false,out='';
+    for(let k=1;k<vals.length;k++){
+      const v=vals[k],cs=shift?(set==='A'?'B':'A'):set;shift=false;
+      if(cs==='C'){if(v<100)out+=String(v).padStart(2,'0');else if(v===100)set='B';else if(v===101)set='A'}
+      else if(v<96)out+=String.fromCharCode(cs==='A'&&v>=64?v-64:v+32);
+      else if(v===98)shift=true;else if(v===99)set='C';else if(v===100&&cs==='A')set='B';else if(v===101&&cs==='B')set='A';
+    }
+    return out||null;
+  },
+  row(g){
+    const r=this.runs(g);if(!r)return null;
+    for(const a of [r,r.slice().reverse()]){
+      /* runs must start with white so that bars sit at odd indexes */
+      if(a.length%2===0)a.unshift(0);
+      for(let i=1;i<a.length-20;i+=2){const c=this.c128(a,i)||this.ean(a,i,6)||this.ean(a,i,4);if(c)return c}
+    }
+    return null;
+  },
+  /* scan several lines across the middle of a video frame; a code must be read on 2 lines */
+  frame(src,w,h,cv){
+    if(!w||!h)return null;
+    const k=Math.min(1,1280/w),W=Math.round(w*k),H=Math.round(h*k);cv.width=W;cv.height=H;
+    const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0,W,H);
+    const d=x.getImageData(0,0,W,H).data,g=new Uint8Array(W),seen={};
+    for(let n=0;n<21;n++){
+      const y=Math.round(H*(.5+(n%2?1:-1)*Math.ceil(n/2)*.025));
+      for(let i=0,o=y*W*4;i<W;i++,o+=4)g[i]=(d[o]*77+d[o+1]*150+d[o+2]*29)>>8;
+      const c=this.row(g);if(c){seen[c]=(seen[c]||0)+1;if(seen[c]>=2)return c}
+    }
+    return null;
+  }
+};
 /* camera scanner sheet. cont=true keeps scanning (POS); otherwise closes after the first code */
 function scanSheet(onCode,cont){
-  let stream=null,timer=null,det=null,last='',lastT=0,vid=null;
-  const stopCam=()=>{clearInterval(timer);timer=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(vid)vid.srcObject=null};
+  let stream=null,timer=null,det=null,last='',lastT=0,vid=null,gen=0,face='user';
+  try{face=localStorage.getItem('bcFace')||'user'}catch(e){}
+  const stopCam=()=>{gen++;clearInterval(timer);timer=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(vid)vid.srcObject=null};
   Sheet.open({title:'Barcode စကင်ဖတ်မည်',
     body:'<div style="position:relative"><video id="bcVid" playsinline muted autoplay style="width:100%;max-height:46vh;border-radius:12px;background:#000;object-fit:cover"></video><div style="position:absolute;left:10%;right:10%;top:50%;height:2px;background:#ef4444;box-shadow:0 0 8px #ef4444;pointer-events:none"></div></div>'
+      +'<button type="button" class="btn s" id="bcFlip" style="margin-top:8px">ရှေ့ / နောက် ကင်မရာ ပြောင်းမည်</button>'
       +'<p class="sub" id="bcMsg" style="margin:8px 0">ကင်မရာ ဖွင့်နေသည်...</p>'
       +'<div class="field"><label class="lbl" for="bcMan">ကုဒ်ကို လက်ဖြင့် ရိုက်ထည့်မည် / Scanner စက်ဖြင့် ဖတ်မည်</label><div class="rowf" style="flex-wrap:nowrap;gap:6px"><input class="inp" id="bcMan" autocomplete="off" style="flex:1;min-width:0" placeholder="Barcode ဂဏန်းများ"><button type="button" class="btn pri s" id="bcOk">ရွေးမည်</button></div></div>',
     onClose:stopCam,
@@ -1580,20 +1663,34 @@ function scanSheet(onCode,cont){
         const ok=onCode(code);if(!cont&&ok!==false)ctl.close()};
       q('#bcOk').onclick=()=>{const v=q('#bcMan').value;q('#bcMan').value='';hit(v)};
       q('#bcMan').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();q('#bcOk').click()}});
-      (async()=>{
-        if(!('BarcodeDetector' in window)||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg.textContent='ဤစက်/browser တွင် ကင်မရာ စကင်ဖတ်ခြင်း မရပါ — Bluetooth/USB scanner သုံးပါ သို့မဟုတ် ကုဒ်ကို ရိုက်ထည့်ပါ။';return}
+      const camErr=e=>(e&&e.name==='NotAllowedError')?'ကင်မရာ ခွင့်ပြုချက် မရှိပါ — Browser / App ၏ Permissions တွင် Camera ကို ခွင့်ပြုပါ။ (သို့မဟုတ် ကုဒ်ကို ရိုက်ထည့်ပါ)':'ကင်မရာ ဖွင့်၍ မရပါ — ကုဒ်ကို ရိုက်ထည့်ပါ။';
+      const startCam=async()=>{
+        stopCam();const my=gen;msg.textContent='ကင်မရာ ဖွင့်နေသည်...';
+        if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg.textContent='ဤစက်/browser တွင် ကင်မရာ သုံး၍ မရပါ — Bluetooth/USB scanner သုံးပါ သို့မဟုတ် ကုဒ်ကို ရိုက်ထည့်ပါ။';return}
         try{
-          let f=['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf','codabar'];
-          try{const sup=await BarcodeDetector.getSupportedFormats();f=f.filter(x=>sup.indexOf(x)>=0);if(!f.length)f=undefined}catch(e){}
-          det=new BarcodeDetector(f?{formats:f}:undefined);
-          stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
-          if(ctl.closed){stopCam();return}
-          vid.srcObject=stream;await vid.play().catch(()=>{});
-          msg.textContent=cont?'Barcode ကို အနီရောင်မျဉ်းပေါ် ချိန်ပါ — ဆက်တိုက် ဖတ်နိုင်သည်':'Barcode ကို အနီရောင်မျဉ်းပေါ် ချိန်ပါ';
-          let busy=false;
-          timer=setInterval(async()=>{if(busy||!vid||vid.readyState<2)return;busy=true;try{const r=await det.detect(vid);if(r&&r.length)hit(r[0].rawValue)}catch(e){}busy=false},220);
-        }catch(e){msg.textContent=(e&&e.name==='NotAllowedError')?'ကင်မရာ ခွင့်ပြုချက် မရှိပါ — Browser / App ၏ Permissions တွင် Camera ကို ခွင့်ပြုပါ။ (သို့မဟုတ် ကုဒ်ကို ရိုက်ထည့်ပါ)':'ကင်မရာ ဖွင့်၍ မရပါ — ကုဒ်ကို ရိုက်ထည့်ပါ။'}
-      })();
+          if(!det&&'BarcodeDetector' in window){
+            try{const f=['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf','codabar'],sup=await BarcodeDetector.getSupportedFormats(),ok=f.filter(x=>sup.indexOf(x)>=0);
+              if(ok.indexOf('ean_13')>=0&&ok.indexOf('code_128')>=0)det=new BarcodeDetector({formats:ok})}catch(e){}
+          }
+          const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:face},width:{ideal:1280},height:{ideal:720}},audio:false});
+          if(ctl.closed||my!==gen){st.getTracks().forEach(t=>t.stop());return}
+          stream=st;vid.srcObject=st;vid.style.transform=face==='user'?'scaleX(-1)':'';await vid.play().catch(()=>{});
+          if(my!==gen)return;
+          msg.textContent=cont?'Barcode ကို အနီရောင်မျဉ်းပေါ် အလျားလိုက် ချိန်ပါ — ဆက်တိုက် ဖတ်နိုင်သည်':'Barcode ကို အနီရောင်မျဉ်းပေါ် အလျားလိုက် ချိန်ပါ';
+          let busy=false,seenT=0;const cv=document.createElement('canvas');
+          timer=setInterval(async()=>{if(busy||!vid||vid.readyState<2)return;busy=true;
+            try{let c=null;
+              if(det){const r=await det.detect(vid);if(r&&r.length)c=r[0].rawValue}
+              else c=BCD.frame(vid,vid.videoWidth,vid.videoHeight,cv);
+              if(c&&my===gen){const now=Date.now();
+                /* while the same code stays in view, do not add it again */
+                if(cont&&c===last&&now-seenT<1200)lastT=now;
+                seenT=now;hit(c)}
+            }catch(e){}busy=false},220);
+        }catch(e){if(my===gen)msg.textContent=camErr(e)}
+      };
+      q('#bcFlip').onclick=()=>{face=face==='user'?'environment':'user';try{localStorage.setItem('bcFace',face)}catch(e){}startCam()};
+      startCam();
     }});
 }
 /* POS: a scanned code -> add the matching product to the cart */
@@ -1635,7 +1732,7 @@ function posListHasMatch(term){term=term.toLowerCase();return Store.list('produc
 const posScanBtn=()=>{const S=Store.d.settings;return S.bcScan!==false&&S.bcCam!==false?'<button type="button" class="btn pri" data-act="scan-cart" aria-label="Barcode စကင်ဖတ်မည်" style="flex:none">'+ico('scan')+'စကင်</button>':''};
 function bcFieldHTML(p){
   const b=(p&&p.barcode)||window._bcPre||'';window._bcPre=null;
-  return '<div class="field"><label class="lbl" for="pBc">Barcode</label><div class="rowf" style="flex-wrap:nowrap;gap:6px"><input class="inp" id="pBc" autocomplete="off" value="'+esc(b)+'" placeholder="စကင်ဖတ် / ရိုက်ထည့် / Auto" style="flex:1;min-width:0"><button type="button" class="btn s" id="pBcScan" aria-label="ကင်မရာဖြင့် စကင်ဖတ်မည်">'+ico('scan')+'</button><button type="button" class="btn s" id="pBcGen">Auto</button></div>'
+  return '<div class="field"><label class="lbl" for="pBc">Barcode</label><div class="rowf" style="flex-wrap:nowrap;gap:6px"><input class="inp" id="pBc" autocomplete="off" value="'+esc(b)+'" placeholder="စကင်ဖတ် / ရိုက်ထည့် / Auto" style="flex:1;min-width:0"><button type="button" class="btn s" id="pBcScan" aria-label="ကင်မရာဖြင့် စကင်ဖတ်မည်">'+ico('scan')+'</button><button type="button" class="btn s" id="pBcGen">'+ico('tag')+'Auto</button></div>'
    +'<div id="pBcPrev" style="margin-top:8px;text-align:center"></div>'
    +'<div class="rowf" id="pBcPr" style="margin-top:6px;align-items:center;gap:6px" hidden><span class="sub">Label အရေအတွက်</span><input class="inp" id="pBcN" inputmode="numeric" value="1" style="width:64px"><button type="button" class="btn s" id="pBcPrint">'+ico('print')+'Barcode Label ပရင့်မည်</button></div></div>';
 }
@@ -1666,6 +1763,39 @@ async function bcBulk(){
   miss.forEach(p=>{const g=BC.gen(n,used);used.add(g.code);n=g.next;Store.put('products',Object.assign({},p,{barcode:g.code}))});
   Store.putSettings(Object.assign({},Store.d.settings,{bcNext:n}));
   toast('Barcode '+miss.length+' ခု ထည့်ပြီးပါပြီ');return n;
+}
+
+/* give barcodes to products that have none (owner and cashier). Never replaces an existing barcode. */
+const bcMissing=()=>Store.list('products').filter(p=>!p.barcode);
+function bcAssign(ids){
+  const used=BC.used();let n=Store.d.settings.bcNext||1;const done=[];
+  ids.forEach(id=>{const p=Store.get('products',id);if(!p||p.barcode)return;const g=BC.gen(n,used);used.add(g.code);n=g.next;const np=Object.assign({},p,{barcode:g.code});Store.put('products',np);done.push(np)});
+  /* only the owner writes shop settings; BC.gen skips used codes anyway */
+  if(done.length&&Auth.owner())Store.putSettings(Object.assign({},Store.d.settings,{bcNext:n}));
+  return done;
+}
+const bcAutoBtn=(cls)=>{const n=bcMissing().length;return '<button type="button" class="btn '+(cls||'')+'" data-act="bc-auto" aria-label="Barcode အလိုအလျောက် ထုတ်မည် (မရှိသေး '+n+' ခု)" title="Barcode Auto" style="flex:none">'+ico('tag')+(n?'<b>'+n+'</b>':'')+'</button>'};
+/* one = product id to show first (after generating from a product) */
+function bcAutoSheet(one){
+  const made=one?[one]:[];
+  const body=()=>{
+    const miss=bcMissing().sort((a,b)=>COLL.compare(String(a.name),String(b.name)));
+    const row=(p,right)=>'<div class="rowf" style="justify-content:space-between;flex-wrap:nowrap;gap:8px;border-top:1px solid var(--line);padding:8px 0"><div style="min-width:0"><div class="nm">'+esc(p.name)+'</div><div class="sub">'+(p.barcode?esc(p.barcode):'Barcode မရှိသေး')+'</div></div>'+right+'</div>';
+    const got=made.map(id=>Store.get('products',id)).filter(p=>p&&p.barcode);
+    return (miss.length?'<button type="button" class="btn pri block" data-bcall>'+ico('tag')+'အားလုံး ထုတ်မည် ('+miss.length+')</button>'+miss.map(p=>row(p,'<button type="button" class="btn s pri" data-bcgen="'+p.id+'" style="flex:none">'+ico('tag')+'ထုတ်မည်</button>')).join(''):'<p class="sub">ပစ္စည်းအားလုံးတွင် Barcode ရှိပြီးပါပြီ။</p>')
+      +(got.length?'<div class="sec-t">ထုတ်ပြီး Barcode</div>'+got.map(p=>row(p,'<button type="button" class="btn s" data-bcprint="'+p.id+'" style="flex:none">'+ico('print')+'ပရင့်</button>')+'<div style="text-align:center">'+BC.svg(p.barcode)+'</div>').join(''):'');
+  };
+  Sheet.open({title:'Barcode အလိုအလျောက် ထုတ်မည်',body:body(),
+    onMount(el,c){el.addEventListener('click',async e=>{
+      const g=e.target.closest('[data-bcgen]'),all=e.target.closest('[data-bcall]'),pr=e.target.closest('[data-bcprint]');
+      if(pr){BC.print(Store.get('products',pr.dataset.bcprint),1);return}
+      let ids;
+      if(g)ids=[g.dataset.bcgen];
+      else if(all){ids=bcMissing().map(p=>p.id);if(!await confirmBox('Barcode အလိုအလျောက် ထည့်မည်','ပစ္စည်း '+ids.length+' ခုအတွက် Barcode အသစ် ထုတ်ပေးမည်လား။','ထည့်မည်'))return}
+      else return;
+      const done=bcAssign(ids);done.forEach(p=>made.unshift(p.id));
+      c.setBody(body());App.paint(false);if(done.length)toast('Barcode '+done.length+' ခု ထည့်ပြီးပါပြီ');
+    })}});
 }
 
 /* ================= Cart ================= */
@@ -2320,7 +2450,8 @@ function productView(id){
   Sheet.open({title:p.name,small:true,
    body:'<dl class="kv"><dt>ရောင်းဈေး (၁ '+esc(p.unit||'ခု')+')</dt><dd><b>'+ks(p.price)+'</b> ကျပ်</dd><dt>လက်ကျန်</dt><dd><span class="stock '+(p.stock<=0?'out':p.stock<=(p.low==null?5:p.low)?'low':'ok')+'">'+ks(p.stock)+'</span> '+esc(p.unit||'')+'</dd>'+(p.sku?'<dt>ကုဒ်</dt><dd>'+esc(p.sku)+'</dd>':'')+(p.barcode?'<dt>Barcode</dt><dd>'+esc(p.barcode)+'</dd>':'')+'</dl>'
     +'<div class="sec-t">လက်ကားဈေး</div>'+(tiers.length?'<div class="tbl-wrap"><table class="tbl"><thead><tr><th>အရေအတွက်</th><th class="r">တစ်ခုဈေး</th></tr></thead><tbody>'+tiers.map(t=>'<tr><td>'+ks(t.min)+' '+esc(p.unit||'ခု')+' နှင့်အထက်</td><td class="r"><b>'+ks(t.price)+'</b> ကျပ်</td></tr>').join('')+'</tbody></table></div>':'<p class="sub">လက်ကားဈေး မသတ်မှတ်ထားပါ</p>'),
-   footer:'<button class="btn block" id="vpX">ပိတ်မည်</button>',onMount(el,c){el.querySelector('#vpX').onclick=()=>c.close()}});
+   footer:'<div class="row2"><button class="btn" id="vpX">ပိတ်မည်</button><button class="btn pri" id="vpBc">'+(p.barcode?ico('print')+'Barcode ပရင့်':ico('tag')+'Barcode ထုတ်မည်')+'</button></div>',onMount(el,c){el.querySelector('#vpX').onclick=()=>c.close();
+     el.querySelector('#vpBc').onclick=()=>{const cur=Store.get('products',id);if(!cur)return;if(cur.barcode){BC.print(cur,1);return}if(bcAssign([id]).length){c.close();App.paint(false);bcAutoSheet(id)}}}});
 }
 function customerSheet(id,after){
   const c=id?Store.get('customers',id):null;
@@ -3518,7 +3649,7 @@ function cartHTML(){
 function viewSell(){
   const cl=Sel.isClosed(today())?'<section class="card" style="margin-bottom:12px"><div class="nm">ယနေ့ စာရင်းပိတ်ပြီးပါပြီ</div><div class="sub">ဘောက်ချာ ထပ်ဖြတ်၍ မရတော့ပါ။ မှားနှိပ်မိလျှင် Dashboard တွင် ဆိုင်ပိုင်ရှင်ထံ ခွင့်ပြုချက် တောင်းပါ။</div></section>':'';
   return cl+'<div class="sell solo"><section class="card prods-card"><div class="card-h"><h3>ကုန်ပစ္စည်း ရွေးရန်</h3></div>'
-   +'<div class="rowf" style="flex-wrap:nowrap;gap:8px;align-items:stretch"><div class="search" style="flex:1;min-width:0"><span aria-hidden="true">'+ico('search')+'</span><input class="inp" id="posQ" data-in="posQuery" placeholder="ပစ္စည်းအမည် / ကုဒ် / Barcode ဖြင့် ရှာမည်" value="'+esc(F.posQuery)+'"></div>'+posScanBtn()+'</div>'
+   +'<div class="rowf" style="flex-wrap:wrap;gap:8px;align-items:stretch"><div class="search" style="flex:1 1 100%;min-width:0"><span aria-hidden="true">'+ico('search')+'</span><input class="inp" id="posQ" data-in="posQuery" placeholder="ပစ္စည်းအမည် / ကုဒ် / Barcode ဖြင့် ရှာမည်" value="'+esc(F.posQuery)+'"></div>'+bcAutoBtn()+posScanBtn()+'</div>'
    +'<div style="margin-top:10px">'+catBar('posCat')+'</div>'
    +'<div class="prods" id="posList">'+posListHTML()+'</div></section></div>';
 }
@@ -3810,8 +3941,15 @@ function authScreen(saved){
           if(!own1&&pc)Store.putSettings(Object.assign({},Store.d.settings,{pairCodes:pcs.filter(x=>x.code!==pc.code)}));
           await Store.put('accounts',a);Auth.start(a);if(a.pending)waitScreen(a);else enter();
         }else{
-          const a=Auth.find(u);
-          if(!a||a.active===false||await Auth.hash(p,a.salt)!==a.hash){err('ဖုန်းနံပါတ် သို့မဟုတ် စကားဝှက် မှားနေပါသည်');return}
+          let a=Auth.find(u);
+          if(!a||a.active===false){err('ဖုန်းနံပါတ် သို့မဟုတ် စကားဝှက် မှားနေပါသည်');return}
+          if(await Auth.hash(p,a.salt)!==a.hash){
+            /* Superadmin reset only changes the Supabase Auth password; if Supabase accepts this password, refresh the local hash */
+            let ok=false;
+            if(Store.mode==='cloud'){try{ok=await Sb.verifyPw(u,p)}catch(x){}}
+            if(!ok){err('ဖုန်းနံပါတ် သို့မဟုတ် စကားဝှက် မှားနေပါသည်');return}
+            const s2=uid('s');a=Object.assign({},a,{salt:s2,hash:await Auth.hash(p,s2)});await Store.put('accounts',a);
+          }
           if((a.role==='owner')!==asOwner()){err(asOwner()?'ဤအကောင့်သည် ဆိုင်ပိုင်ရှင် မဟုတ်ပါ — ငွေကိုင်အဖြစ် ပြန်ရွေးပါ':'ဖုန်းနံပါတ် သို့မဟုတ် စကားဝှက် မှားနေပါသည်');return}
           Auth.start(a);if(a.role!=='owner'&&a.pending===true)waitScreen(a);else enter();
         }
@@ -3920,11 +4058,11 @@ function sListHTML(){
   list=list.sort((a,b)=>COLL.compare(String(a.name),String(b.name)));
   if(!list.length)return emptyBox('box',Store.list('products').length?'ရှာမတွေ့ပါ':'ကုန်ပစ္စည်း မရှိသေးပါ','ကုန်ပစ္စည်းအသစ်ခလုတ်ဖြင့် ထည့်နိုင်ပါသည်');
   return '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>ပစ္စည်း</th><th class="r">ရောင်းဈေး</th><th class="c">လက်ကျန်</th></tr></thead><tbody>'
-   +list.map(p=>{const lo=p.stock<=(p.low==null?5:p.low);return '<tr data-act="'+(Auth.owner()?'edit-product':'view-product')+'" data-id="'+p.id+'" tabindex="0"><td><div class="nm">'+esc(p.name)+'</div><div class="sub">'+esc(p.sku||'')+(p.unit?(p.sku?' · ':'')+esc(p.unit):'')+(p.cat?((p.sku||p.unit)?' · ':'')+'<b>'+esc(p.cat)+'</b>':'')+(p.barcode?((p.sku||p.unit||p.cat)?' · ':'')+esc(p.barcode):'')+'</div></td><td class="r">'+ks(p.price)+'</td><td class="c"><span class="stock '+(p.stock<=0?'out':lo?'low':'ok')+'">'+ks(p.stock)+'</span></td></tr>'}).join('')+'</tbody></table></div>';
+   +list.map(p=>{const lo=p.stock<=(p.low==null?5:p.low);return '<tr data-act="'+(Auth.owner()?'edit-product':'view-product')+'" data-id="'+p.id+'" tabindex="0"><td><div class="nm">'+esc(p.name)+'</div><div class="sub">'+esc(p.sku||'')+(p.unit?(p.sku?' · ':'')+esc(p.unit):'')+(p.cat?((p.sku||p.unit)?' · ':'')+'<b>'+esc(p.cat)+'</b>':'')+(p.barcode?((p.sku||p.unit||p.cat)?' · ':'')+esc(p.barcode):'')+'</div>'+(p.barcode?'':'<button type="button" class="btn s" data-act="bc-one" data-id="'+p.id+'" style="margin-top:4px">'+ico('tag')+'Barcode ထုတ်မည်</button>')+'</td><td class="r">'+ks(p.price)+'</td><td class="c"><span class="stock '+(p.stock<=0?'out':lo?'low':'ok')+'">'+ks(p.stock)+'</span></td></tr>'}).join('')+'</tbody></table></div>';
 }
 function viewStock(){
   const ps=Store.list('products'),low=Sel.lowStock().length;
-  return '<div class="rowf" style="margin-bottom:12px;flex-wrap:nowrap"><div class="search" style="flex:1;min-width:0"><span aria-hidden="true">'+ico('search')+'</span><input class="inp" data-in="pQuery" placeholder="ပစ္စည်းအမည် / ကုဒ် / Barcode" value="'+esc(F.pQuery)+'" aria-label="ရှာမည်"></div><button class="btn" data-act="scan-stock" aria-label="Barcode စကင်ဖတ်မည်">'+ico('scan')+'</button><button class="btn" data-act="stock-in">'+ico('box')+'အဝင်</button>'+'<button class="btn pri" data-act="new-product">'+ico('plus')+'အသစ်</button>'+'</div>'
+  return '<div class="rowf" style="margin-bottom:12px;flex-wrap:wrap"><div class="search" style="flex:1 1 100%;min-width:0"><span aria-hidden="true">'+ico('search')+'</span><input class="inp" data-in="pQuery" placeholder="ပစ္စည်းအမည် / ကုဒ် / Barcode" value="'+esc(F.pQuery)+'" aria-label="ရှာမည်"></div><button class="btn" data-act="scan-stock" aria-label="Barcode စကင်ဖတ်မည်">'+ico('scan')+'</button>'+bcAutoBtn()+'<button class="btn" data-act="stock-in">'+ico('box')+'အဝင်</button>'+'<button class="btn pri" data-act="new-product">'+ico('plus')+'အသစ်</button>'+'</div>'
    +'<div style="margin-bottom:10px">'+seg('pLow',[['all','အားလုံး ('+ps.length+')'],['low','လက်ကျန်နည်း ('+low+')']],F.pLow)+'</div>'
    +catBar('pCat')+(Auth.owner()&&ps.length?'<div class="rowf" style="margin:-2px 0 10px"><button type="button" class="btn s" data-act="cat-assign">'+ico('plus')+'အမျိုးအစားအလိုက် စုထည့်မည်</button></div>':'')+'<div id="sList">'+sListHTML()+'</div>';
 }
@@ -4518,6 +4656,8 @@ const ACT={
     if(F[k+'Range']==='day')nd=addDays(ad,d);else if(F[k+'Range']==='year')nd=dstr(new Date(p[0]+d,p[1]-1,Math.min(p[2],28)));else nd=dstr(new Date(p[0],p[1]-1+d,1));
     if(nd>t0)nd=t0;F[k+'Date']=nd;App.paint(false)},
   'view-product':t=>productView(t.dataset.id),
+  'bc-auto':()=>bcAutoSheet(),
+  'bc-one':t=>{const id=t.dataset.id;if(bcAssign([id]).length){App.paint(false);bcAutoSheet(id)}},
   'scan-stock':()=>scanSheet(code=>{const p=BC.find(code);
     if(p){BC.beep(true);if(Auth.owner())productSheet(p.id);else productView(p.id);return true}
     BC.beep(false);

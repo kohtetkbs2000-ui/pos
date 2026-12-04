@@ -1555,6 +1555,13 @@ const BC={
   async print(p,n){
     if(!p||!p.barcode){toast('Barcode အရင်ထည့်ပါ');return}
     const S=Store.d.settings,W=S.bcLabW>=20?S.bcLabW:50,H=S.bcLabH>=15?S.bcLabH:30;n=Math.min(200,Math.max(1,Math.floor(n)||1));
+    if(bcPrinters().length){
+      const ok=await ensurePrinters(bcPrinters());
+      if(!ok.length){printerSheet();toast('Barcode Printer ပြန်ချိတ်ပါ');return}
+      const fails=[];
+      for(const pr of ok){try{await bcSend(pr,p,n)}catch(e){fails.push(prnTitle(pr)+' — '+(e&&e.message||e))}}
+      toast(fails.length?'ပရင့်၍ မရပါ: '+fails.join(', '):'Barcode Label '+n+' ခု Printer သို့ ပို့ပြီးပါပြီ');return;
+    }
     let html='';for(let i=0;i<n;i++)html+='<div'+(i<n-1?' style="page-break-after:always;break-after:page"':'')+'>'+this.labelHTML(p,W,H)+'</div>';
     if(NATIVE()&&NP('NativePrint')){
       try{await NP('NativePrint').print({html:labelDoc(html,W,H),name:'barcode-'+p.barcode,size:'custom',wmm:W,hmm:H});return}
@@ -1752,7 +1759,8 @@ function bcPageHTML(S){
    +'<div class="rowf" style="margin-bottom:12px"><button type="button" class="btn s pri" id="sBcAll">'+ico('scan')+'Barcode မရှိသေးသော ပစ္စည်းအားလုံး ထည့်မည် ('+miss+')</button></div>'
    +'<div class="sec-t">Barcode Label အရွယ်အစား (mm)</div>'
    +'<div class="two"><input class="inp" id="sBcLW" inputmode="decimal" placeholder="အကျယ်" aria-label="အကျယ် mm" value="'+(S.bcLabW>=20?S.bcLabW:50)+'"><input class="inp" id="sBcLH" inputmode="decimal" placeholder="အမြင့်" aria-label="အမြင့် mm" value="'+(S.bcLabH>=15?S.bcLabH:30)+'"></div>'
-   +'<p class="sub" style="margin:6px 0 0">ပစ္စည်းဖောင်ထဲက "Barcode Label ပရင့်မည်" ဖြင့် ထုတ်သည် — Thermal Label printer နှင့် သုံးနိုင်သည်။</p>'
+   +'<p class="sub" style="margin:6px 0 8px">ပစ္စည်းဖောင်ထဲက "Barcode Label ပရင့်မည်" ဖြင့် ထုတ်သည် — Thermal Label printer နှင့် သုံးနိုင်သည်။</p>'
+   +'<button type="button" class="btn block" id="sBcPrn">'+ico('print')+'Barcode Printer ချိတ်ဆက်ရန်</button>'
    +'</div>';
 }
 async function bcBulk(){
@@ -1782,12 +1790,13 @@ function bcAutoSheet(one){
     const miss=bcMissing().sort((a,b)=>COLL.compare(String(a.name),String(b.name)));
     const row=(p,right)=>'<div class="rowf" style="justify-content:space-between;flex-wrap:nowrap;gap:8px;border-top:1px solid var(--line);padding:8px 0"><div style="min-width:0"><div class="nm">'+esc(p.name)+'</div><div class="sub">'+(p.barcode?esc(p.barcode):'Barcode မရှိသေး')+'</div></div>'+right+'</div>';
     const got=made.map(id=>Store.get('products',id)).filter(p=>p&&p.barcode);
-    return (miss.length?'<button type="button" class="btn pri block" data-bcall>'+ico('tag')+'အားလုံး ထုတ်မည် ('+miss.length+')</button>'+miss.map(p=>row(p,'<button type="button" class="btn s pri" data-bcgen="'+p.id+'" style="flex:none">'+ico('tag')+'ထုတ်မည်</button>')).join(''):'<p class="sub">ပစ္စည်းအားလုံးတွင် Barcode ရှိပြီးပါပြီ။</p>')
+    return '<button type="button" class="btn block" data-bcprn style="margin-bottom:8px">'+ico('print')+'Barcode Printer ချိတ်ဆက်ရန်</button>'+(miss.length?'<button type="button" class="btn pri block" data-bcall>'+ico('tag')+'အားလုံး ထုတ်မည် ('+miss.length+')</button>'+miss.map(p=>row(p,'<button type="button" class="btn s pri" data-bcgen="'+p.id+'" style="flex:none">'+ico('tag')+'ထုတ်မည်</button>')).join(''):'<p class="sub">ပစ္စည်းအားလုံးတွင် Barcode ရှိပြီးပါပြီ။</p>')
       +(got.length?'<div class="sec-t">ထုတ်ပြီး Barcode</div>'+got.map(p=>row(p,'<button type="button" class="btn s" data-bcprint="'+p.id+'" style="flex:none">'+ico('print')+'ပရင့်</button>')+'<div style="text-align:center">'+BC.svg(p.barcode)+'</div>').join(''):'');
   };
   Sheet.open({title:'Barcode အလိုအလျောက် ထုတ်မည်',body:body(),
     onMount(el,c){el.addEventListener('click',async e=>{
       const g=e.target.closest('[data-bcgen]'),all=e.target.closest('[data-bcall]'),pr=e.target.closest('[data-bcprint]');
+      if(e.target.closest('[data-bcprn]')){printerSheet();return}
       if(pr){BC.print(Store.get('products',pr.dataset.bcprint),1);return}
       let ids;
       if(g)ids=[g.dataset.bcgen];
@@ -2228,6 +2237,7 @@ const PrnProto={
   printHTML(html){return prnQueue(async()=>{const cv=await this.toCanvas(html);await this.write(this.raster(cv))})},
   async printVoucher(v){await this.printHTML(receiptHTML(v,'th'))},
   async test(){
+    if(this.cfg.role==='barcode')return bcSend(this,{name:'စမ်းသပ်ခြင်း',price:1000,barcode:'2000000000015'},1);
     const S=Store.d.settings;
     await this.printHTML('<div class="rc rc-th"><div class="ctr shop">'+esc(S.shopName)+'</div><div class="ctr">Printer စမ်းသပ်ခြင်း</div><hr><div class="ln"><span>ဆန်ကောင်း (၁ ပြည်)</span><span>2,800</span></div><div class="ln"><span>ABC abc 0123456789</span><span>✓</span></div><hr><div class="ctr">'+this.cfg.width+'mm · '+this.dots()+' dots</div></div>');
   }
@@ -2274,8 +2284,40 @@ const prnQueue=f=>{const r=_prnQ.then(f,f);_prnQ=r.catch(()=>{});return r};
 PrnProto.connected=function(){return !!this.kind};
 PrnProto.dots=function(){return this.cfg.width===58?384:576};
 const prnTitle=p=>p.cfg.label||p.name||'Printer';
-const rcpPrinters=()=>PL.list.filter(p=>p.cfg.role!=='label');
-const lblPrinters=()=>PL.list.filter(p=>p.cfg.role!=='receipt');
+const rcpPrinters=()=>PL.list.filter(p=>p.cfg.role!=='label'&&p.cfg.role!=='barcode');
+const lblPrinters=()=>PL.list.filter(p=>p.cfg.role!=='receipt'&&p.cfg.role!=='barcode');
+/* ===== Barcode sticker printers (role 'barcode'): TSPL or ESC/POS, 203 dpi = 8 dots/mm. Settings are kept per device. ===== */
+const bcPrinters=()=>PL.list.filter(p=>p.cfg.role==='barcode');
+function bcSize(c){const S=Store.d.settings,w=c.lw||S.bcLabW||50,h=c.lh||S.bcLabH||30;return {w:Math.min(108,Math.max(20,w)),h:Math.min(100,Math.max(15,h)),gap:c.gap>=0?Math.min(10,c.gap):2}}
+function bcCanvas(item,c){
+  const z=bcSize(c),esc_=c.lang==='esc',W=Math.min(Math.round(z.w*8),esc_?(c.width===58?384:576):864),H=Math.round(z.h*8);
+  const code=String(item.barcode).trim(),m=BC.isEan13(code)?BC.ean13Mods(code):BC.c128Mods(code),mw=Math.floor(W/(m.length+20));
+  if(mw<1)throw new Error('Label အကျယ် သေးလွန်းသည် — Barcode မဆံ့ပါ');
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#000';x.textAlign='center';x.textBaseline='top';
+  const fs=Math.max(16,Math.min(30,Math.round(H*.12))),font=px=>'700 '+px+'px "Noto Sans Myanmar","Myanmar Text",Padauk,sans-serif';
+  const line=(t,y)=>{x.font=font(fs);x.fillText(t,W/2,y,W-8)};
+  line(String(item.name||''),4);line(ks(item.price)+' ကျပ်',4+fs*1.5);
+  const top=Math.round(4+fs*3),bh=H-top-fs-8;
+  if(bh<24)throw new Error('Label အမြင့် သေးလွန်းသည်');
+  const left=Math.floor((W-m.length*mw)/2);
+  for(let i=0;i<m.length;i++)if(m[i]==='1')x.fillRect(left+i*mw,top,mw,bh);
+  line(code,top+bh+3);
+  return cv;
+}
+/* TSPL BITMAP: bit 0 prints black, bit 1 stays white */
+function tsplBytes(cv,c,n){
+  const z=bcSize(c),w=cv.width,h=cv.height,wb=Math.ceil(w/8),px=cv.getContext('2d').getImageData(0,0,w,h).data,bmp=new Uint8Array(wb*h).fill(255);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(px[i]*.3+px[i+1]*.59+px[i+2]*.11<150)bmp[y*wb+(x>>3)]&=~(128>>(x&7))}
+  const enc=new TextEncoder(),head=enc.encode('SIZE '+z.w+' mm,'+z.h+' mm\r\nGAP '+z.gap+' mm,0 mm\r\nDIRECTION 1\r\nCLS\r\nBITMAP 0,0,'+wb+','+h+',0,'),tail=enc.encode('\r\nPRINT 1,'+n+'\r\n');
+  const out=new Uint8Array(head.length+bmp.length+tail.length);out.set(head);out.set(bmp,head.length);out.set(tail,head.length+bmp.length);
+  return out;
+}
+const bcSend=(p,item,n)=>prnQueue(async()=>{
+  const cv=bcCanvas(item,p.cfg);
+  if(p.cfg.lang==='esc'){const b=p.raster(cv);for(let i=0;i<n;i++)await p.write(b)}
+  else await p.write(tsplBytes(cv,p.cfg,n));
+});
 async function ensurePrinters(list){const ok=[];for(const p of list){if(p.connected()||(await p.restore()))ok.push(p)}return ok}
 function printerSheet(){
   const sp=PL.support();let pick=null,nb=9600;
@@ -2285,11 +2327,16 @@ function printerSheet(){
     return '<div class="card" style="padding:12px;margin-bottom:10px"><div class="rowf" style="justify-content:space-between;flex-wrap:nowrap"><div style="min-width:0"><div class="nm">'+esc(prnTitle(p))+'</div><div class="sub"><b class="'+(on?'':'w')+'">'+(on?'ချိတ်ထားသည် · '+KIND[p.kind]:'မချိတ်ရသေးပါ')+'</b></div></div><button type="button" class="btn s out" data-pdel="'+id+'">ဖယ်ရှား</button></div>'
      +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0">'
      +sel(id,'width',p.cfg.width===58?58:80,[[80,'80mm'],[58,'58mm']],'စက္ကူ')
-     +sel(id,'role',p.cfg.role||'both',[['both','နှစ်မျိုးလုံး'],['receipt','ဘောက်ချာ'],['label','Label']],'အသုံးပြုရန်')
+     +sel(id,'role',p.cfg.role||'both',[['both','နှစ်မျိုးလုံး'],['receipt','ဘောက်ချာ'],['label','Label'],['barcode','Barcode']],'အသုံးပြုရန်')
      +sel(id,'cut',p.cfg.cut===false?0:1,[[1,'ဖြတ်မည်'],[0,'မဖြတ်']],'ပရင့်ပြီး')
-     +'</div><div class="row2"><button class="btn" data-ptest="'+id+'"'+(on?'':' disabled')+'>စမ်းပရင့်</button><button class="btn" data-pre="'+id+'">'+(on?'ဖြုတ်မည်':'ပြန်ချိတ်မည်')+'</button></div></div>';
+     +'</div>'+(p.cfg.role==='barcode'?'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">'
+       +sel(id,'lang',p.cfg.lang==='esc'?'esc':'tspl',[['tspl','TSPL (Label စက်)'],['esc','ESC/POS (ဘောက်ချာစက်)']],'စက်အမျိုးအစား')
+       +[['gap','Label ကြား (mm)',bcSize(p.cfg).gap],['lw','Label အကျယ် (mm)',bcSize(p.cfg).w],['lh','Label အမြင့် (mm)',bcSize(p.cfg).h]].map(f=>'<div><div class="sub" style="margin-bottom:2px">'+f[1]+'</div><input class="inp" inputmode="decimal" data-pid="'+id+'" data-pf="'+f[0]+'" aria-label="'+f[1]+'" value="'+f[2]+'" style="width:100%"></div>').join('')
+       +'</div>':'')
+     +'<div class="row2"><button class="btn" data-ptest="'+id+'"'+(on?'':' disabled')+'>စမ်းပရင့်</button><button class="btn" data-pre="'+id+'">'+(on?'ဖြုတ်မည်':'ပြန်ချိတ်မည်')+'</button></div></div>';
   };
   const body=()=>'<p class="sub" style="margin-top:0">Thermal စက် တစ်လုံးထက်ပို၍ တစ်ပြိုင်နက် ချိတ်ထားနိုင်ပါသည်။</p>'
+   +'<p class="sub"><b>Barcode Printer:</b> စက်ထည့်ပြီး "အသုံးပြုရန်" တွင် Barcode ကို ရွေးပါ။</p>'
    +(PL.list.length?PL.list.map(card).join(''):'<p class="w sm">Thermal Printer မချိတ်ရသေးပါ</p>')
    +'<div class="sec-t">Printer အသစ် ထပ်ထည့်မည်</div>'
    +(sp.spp?'<div class="rowf" style="margin-bottom:8px"><button class="btn pri" id="pnSpp">Bluetooth Printer ရွေးမည်</button></div>'+(pick?(pick.length?pick.map(d=>'<button class="btn block" style="margin-bottom:6px;text-align:left" data-addr="'+esc(d.address)+'" data-nm="'+esc(d.name)+'">'+esc(d.name)+(PL.list.some(x=>x.cfg.addr===d.address)?' ✓':'')+' <span class="mut sm">'+esc(d.address)+'</span></button>').join(''):'<p class="w sm">Pair ထားသော Bluetooth ကိရိယာ မရှိပါ — ဖုန်း Settings › Bluetooth တွင် Printer ကို အရင် Pair လုပ်ပါ (PIN အများအားဖြင့် 0000 / 1234)။</p>'):''):'<div class="rowf" style="margin-bottom:8px"><button class="btn pri" id="pnUsb"'+(sp.usb?'':' disabled')+'>USB ချိတ်မည်</button><button class="btn pri" id="pnBle"'+(sp.ble?'':' disabled')+'>Bluetooth ချိတ်မည်</button><button class="btn pri" id="pnSer"'+(sp.serial?'':' disabled')+'>Serial / COM ချိတ်မည်</button></div>')
@@ -2305,7 +2352,7 @@ function printerSheet(){
     const reconnect=async p=>{if(await p.restore())return;if(p.cfg.last==='spp')await p.connect('spp',{address:p.cfg.addr,name:p.cfg.addrName});else await p.connect(p.cfg.last||'usb')};
     const bind=()=>{
       const q=s=>el.querySelector(s);
-      $$('[data-pf]',el).forEach(x=>x.onchange=()=>{const p=byId(x.dataset.pid);if(!p)return;const f=x.dataset.pf;p.cfg[f]=f==='role'?x.value:f==='cut'?x.value==='1':Number(x.value);PL.save()});
+      $$('[data-pf]',el).forEach(x=>x.onchange=()=>{const p=byId(x.dataset.pid);if(!p)return;const f=x.dataset.pf;p.cfg[f]=f==='role'||f==='lang'?x.value:f==='cut'?x.value==='1':Math.max(0,num(x.value));PL.save();if(f==='role')redraw()});
       $$('[data-pdel]',el).forEach(b=>b.onclick=()=>run(async()=>{const p=byId(b.dataset.pdel);if(p)await PL.remove(p)},'ဖယ်ရှားပြီးပါပြီ'));
       $$('[data-ptest]',el).forEach(b=>b.onclick=()=>run(()=>byId(b.dataset.ptest).test(),'စမ်းပရင့် ပို့ပြီးပါပြီ'));
       $$('[data-pre]',el).forEach(b=>b.onclick=()=>run(async()=>{const p=byId(b.dataset.pre);if(p.connected())await p.disconnect();else await reconnect(p)},'ပြီးပါပြီ'));
@@ -3365,6 +3412,7 @@ function settingsSheet(){
       q('#sColor').onclick=()=>colorSheet();q('#sAcc').onclick=()=>{ctl.close();accountsSheet()};q('#sOut').onclick=()=>Auth.out();
       let bt=Store.d.settings.bcType==='code128'?'code128':'ean13';
       const bcVals=()=>{const lw=num(q('#sBcLW').value),lh=num(q('#sBcLH').value);return {bcScan:q('#sBcScan').checked,bcCam:q('#sBcCam').checked,bcBeep:q('#sBcBeep').checked,bcAuto:q('#sBcAuto').checked,bcType:bt,bcPrefix:q('#sBcPre').value.replace(/\D/g,'').slice(0,6),bcNext:Math.max(1,Math.floor(num(q('#sBcNext').value))||1),bcLabW:lw>=20?lw:50,bcLabH:lh>=15?lh:30}};
+      if(q('#sBcPrn'))q('#sBcPrn').onclick=()=>printerSheet();
       if(q('#sBcType')){
         const dB=()=>$$('#sBcType button',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===bt)));
         q('#sBcType').onclick=e=>{const b=e.target.closest('button');if(b){bt=b.dataset.v;dB()}};dB();

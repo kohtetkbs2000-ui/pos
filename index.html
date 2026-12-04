@@ -630,7 +630,19 @@ button,[data-act],.prod,.tab,.seg button,select,label{touch-action:manipulation}
 <div class="cobar" id="cobar" hidden></div>
 <nav class="tabbar" id="tabbar" aria-label="ပင်မမီနူး"><div class="tabbar-in" id="tabbarIn"></div></nav>
 <div id="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:calc(var(--tabh) + 84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);z-index:300;max-width:min(92vw,420px);padding:10px 18px;border-radius:16px;background:var(--pri);color:var(--pri-fg);font-size:14px;line-height:1.6;box-shadow:0 10px 30px rgba(10,25,47,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.9,.25,1);text-align:center"></div>
-<style>#boot{position:fixed;inset:0;z-index:450;display:grid;place-content:center;justify-items:center;gap:16px;background:var(--bg,#fff);color:var(--fg,#0A192F);transition:opacity .3s}#boot.off{opacity:0;pointer-events:none}.spin-ring{width:44px;height:44px;border-radius:50%;border:4px solid rgba(10,25,47,.12);border-top-color:#2563eb;animation:spin .8s linear infinite}#boot p{margin:0;font-size:14px;opacity:.7}@media (prefers-reduced-motion:reduce){.spin-ring{animation-duration:2.4s}}</style><div id="boot" role="status" aria-live="polite"><div class="spin-ring"></div><p>ချိတ်ဆက်နေသည်...</p></div><script>window.bootHide=function(){var b=document.getElementById("boot");if(!b)return;b.classList.add("off");setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b)},350)};setTimeout(function(){var b=document.getElementById('boot');if(!b||b.classList.contains('off'))return;b.innerHTML='<p style="font-size:16px;font-weight:700;opacity:1">ချိတ်ဆက်၍ မရသေးပါ</p><p>အင်တာနက် စစ်ပြီး ပြန်ချိတ်ကြည့်ပါ</p><button type="button" style="padding:12px 22px;border:0;border-radius:12px;background:#2563eb;color:#fff;font:inherit;font-weight:700" onclick="location.reload()">ပြန်ချိတ်မည်</button>'},12000);</script>
+<style>#boot,#pgOv{position:fixed;inset:0;z-index:450;display:grid;place-content:center;justify-items:center;gap:16px;background:var(--bg,#fff);color:var(--fg,#0A192F);transition:opacity .3s}#boot.off,#pgOv.off{opacity:0;pointer-events:none}#pgOv{z-index:460;transition:opacity .3s}.pgr{position:relative;width:132px;height:132px}.pgr svg{display:block}.pgn{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}#boot p,#pgOv p{margin:0;font-size:14px;opacity:.7}.spin-ring{width:44px;height:44px;border-radius:50%;border:4px solid rgba(10,25,47,.12);border-top-color:#2563eb;animation:spin .8s linear infinite}#boot p{margin:0;font-size:14px;opacity:.7}@media (prefers-reduced-motion:reduce){.spin-ring{animation-duration:2.4s}}</style><div id="boot" role="status" aria-live="polite"></div><script>window.PG=(function(){var C=326.73,ov=null;
+function html(l){return '<div class="pgr"><svg viewBox="0 0 120 120" width="132" height="132"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(120,130,150,.22)" stroke-width="8"/><circle class="pgc" cx="60" cy="60" r="52" fill="none" stroke="#2563eb" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73" transform="rotate(-90 60 60)"/></svg><b class="pgn">0%</b></div><p class="pgt">'+(l||'Server နှင့် ချိတ်ဆက်နေသည်...')+'</p>'}
+function run(h){if(h._pg)return h._pg;var p=0,n=h.querySelector('.pgn'),c=h.querySelector('.pgc'),t;
+function paint(){var v=Math.min(100,Math.round(p));if(n)n.textContent=v+'%';if(c)c.style.strokeDashoffset=C*(1-p/100)}
+t=setInterval(function(){p+=(92-p)*0.045+0.08;if(p>99)p=99;paint()},70);
+var o={stop:function(){clearInterval(t)},finish:function(){return new Promise(function(res){clearInterval(t);t=setInterval(function(){p+=Math.max(2,(100-p)/3);if(p>=100){p=100;paint();clearInterval(t);setTimeout(res,260)}else paint()},30)})}};
+h._pg=o;return o}
+return{html:html,run:run,
+show:function(l){if(ov&&ov.parentNode){if(l)this.label(l);return}ov=document.createElement('div');ov.id='pgOv';ov.setAttribute('role','status');ov.innerHTML=html(l);document.body.appendChild(ov);run(ov)},
+label:function(l){var e=ov&&ov.querySelector('.pgt');if(e)e.textContent=l},
+done:function(){var o=ov;if(!o)return Promise.resolve();ov=null;return o._pg.finish().then(function(){o.classList.add('off');setTimeout(function(){if(o.parentNode)o.parentNode.removeChild(o)},300)})},
+hide:function(){var o=ov;ov=null;if(o){if(o._pg)o._pg.stop();if(o.parentNode)o.parentNode.removeChild(o)}}}})();
+(function(){var b=document.getElementById("boot");b.innerHTML=PG.html("ချိတ်ဆက်နေသည်...");PG.run(b)})();window.bootHide=function(){var b=document.getElementById("boot");if(!b||b._hid)return;b._hid=1;var go=function(){b.classList.add("off");setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b)},350)};if(b._pg)b._pg.finish().then(go);else go()};setTimeout(function(){var b=document.getElementById('boot');if(!b||b._hid||b.classList.contains('off'))return;if(b._pg)b._pg.stop();b.innerHTML='<p style="font-size:16px;font-weight:700;opacity:1">ချိတ်ဆက်၍ မရသေးပါ</p><p>အင်တာနက် စစ်ပြီး ပြန်ချိတ်ကြည့်ပါ</p><button type="button" style="padding:12px 22px;border:0;border-radius:12px;background:#2563eb;color:#fff;font:inherit;font-weight:700" onclick="location.reload()">ပြန်ချိတ်မည်</button>'},12000);</script>
 <div id="auth" hidden></div>
 <div id="printArea"></div><div id="syncPg" hidden></div>
 
@@ -743,7 +755,7 @@ const Sb={
   CONTACT:'09682222347',
   live(s){return (s.status==='active'||s.status==='trial')&&!(s.expires_at&&new Date(s.expires_at)<new Date())},
   /* animated full-screen notice when the shop is suspended / expired / waiting for approval */
-  blockScreen(s,o){
+  blockScreen(s,o){try{PG.hide()}catch(e){}
     o=o||{};try{bootHide()}catch(x){}
     const el=document.getElementById('auth'),key=String(s.status)+'|'+String(s.expires_at||'');
     if(el.dataset.blk===key&&el.querySelector('.blk'))return;
@@ -843,10 +855,11 @@ const Sb={
           throw new Error(m)}
         return r.data;
       };
-      const login=async(phone,pw)=>{
+      const login=async(phone,pw,nm)=>{
         const c={url:Sb.URL,key:Sb.KEY,email:Sb.emailOf(phone)};
         await Sb.connect(Object.assign({pw:pw},c));
         Sb.save(c);try{sessionStorage.setItem('shoppos.preRole',role)}catch(x){}
+        window.__autoLogin={phone:phone,pw:pw,role:role,name:nm||''};
         el.hidden=true;resolve(c);
       };
       const draw=()=>{
@@ -877,14 +890,18 @@ const Sb={
             if(own&&!v('sbS')){bad('ဆိုင်အမည် ထည့်ပါ');return}
             if(!own&&!v('sbC')){bad('Pair code ထည့်ပါ');return}
           }
-          b.disabled=true;b.textContent='Server နှင့် ချိတ်ဆက်နေသည်...';E.textContent='';
+          b.disabled=true;b.textContent='Server နှင့် ချိတ်ဆက်နေသည်...';E.textContent='';PG.show(up?'လျှောက်လွှာ ပို့နေသည်...':'Server နှင့် ချိတ်ဆက်နေသည်...');
           try{
             if(!up){await login(ph,pw);return}
-            if(own){await call('apply-shop',{name:v('sbS'),owner_name:v('sbN'),phone:ph,email:Sb.emailOf(ph),password:pw});tab='in';msg='လျှောက်လွှာ ပို့ပြီးပါပြီ — Admin ခွင့်ပြုပြီးလျှင် ဖုန်းနံပါတ် / စကားဝှက်ဖြင့် "ဝင်ရောက်မည်" မှ ဝင်နိုင်ပါမည်';draw();return}
+            if(own){await call('apply-shop',{name:v('sbS'),owner_name:v('sbN'),phone:ph,email:Sb.emailOf(ph),password:pw});
+              PG.label('အကောင့်ဝင်နေသည်...');
+              try{await login(ph,pw,v('sbN'));return}catch(x2){
+                if(x2&&x2.code==='BLOCKED'&&x2.shop){PG.hide();Sb.blockScreen(x2.shop,{back:()=>{msg='';draw()}});return}
+                PG.hide();tab='in';msg='လျှောက်လွှာ ပို့ပြီးပါပြီ — Admin ခွင့်ပြုပြီးလျှင် ဖုန်းနံပါတ် / စကားဝှက်ဖြင့် "ဝင်ရောက်မည်" မှ ဝင်နိုင်ပါမည်';draw();return}}
             await call('pair-cashier',{code:v('sbC').toUpperCase(),name:v('sbN'),phone:ph,email:Sb.emailOf(ph),password:pw});
-            await login(ph,pw);
+            PG.label('အကောင့်ဝင်နေသည်...');await login(ph,pw,v('sbN'));
           }catch(x){
-            console.error(x);
+            console.error(x);PG.hide();
             if(x&&x.code==='BLOCKED'&&x.shop){Sb.blockScreen(x.shop,{back:()=>{msg='';draw()}});return}
             const c=String((x&&x.code)||'');
             E.textContent=(c==='42501'&&!up&&own)?'Admin ခွင့်ပြုချက် မရသေးပါ (သို့) ဆိုင်ပိတ်ထားပါသည်':(up?String((x&&x.message)||x):Sb.explain(x));
@@ -972,7 +989,7 @@ const Store={
       }
       /* first run on this phone: needs internet once to download the shop data */
       try{
-        {bootHide();const sp=document.getElementById('auth');document.body.classList.add('noauth');sp.hidden=false;sp.innerHTML='<div class="auth"><div style="display:grid;justify-items:center;gap:14px;padding:70px 0"><div class="spin-ring"></div><p class="mut" style="margin:0">Server နှင့် ချိတ်ဆက်နေသည်...</p></div></div>'}
+        {bootHide();document.body.classList.add('noauth');PG.show('Server နှင့် ချိတ်ဆက်နေသည်...')}
         await Promise.race([Sb.connect(cfg),new Promise((_,rj)=>setTimeout(()=>rj(new TypeError('Failed to fetch')),20000))]);
         const all=await this.loadAll();this.apply(all);
         await this.migrateLocal();
@@ -989,9 +1006,9 @@ const Store={
   /* first connection failed (no internet / server down): say so and let the user try again */
   retryScreen(msg){
     return new Promise(res=>{
-      bootHide();const el=document.getElementById('auth');document.body.classList.add('noauth');el.hidden=false;
+      PG.hide();bootHide();const el=document.getElementById('auth');document.body.classList.add('noauth');el.hidden=false;
       el.innerHTML='<div class="auth"><h2>ချိတ်ဆက်၍ မရပါ</h2><p class="w" style="text-align:center;margin:14px 0">'+esc(msg)+'</p><p class="mut" style="text-align:center">ပထမဆုံးအကြိမ် ဖွင့်ရန် အင်တာနက် လိုအပ်ပါသည်</p><button type="button" class="btn pri block" id="rtBtn" style="margin-top:16px">'+ico('refresh')+'ပြန်ချိတ်မည်</button></div>';
-      el.querySelector('#rtBtn').onclick=()=>{el.innerHTML='<div style="display:grid;justify-items:center;gap:14px;padding:70px 0"><div class="spin-ring"></div><p class="mut" style="margin:0">Server နှင့် ချိတ်ဆက်နေသည်...</p></div>';res()};
+      el.querySelector('#rtBtn').onclick=()=>{el.innerHTML='';PG.show('Server နှင့် ချိတ်ဆက်နေသည်...');res()};
     });
   },
   /* data made in 'this device only' mode -> queue it for upload once, when Supabase is connected for the first time */
@@ -3902,7 +3919,10 @@ const Auth={me:null,plat:null,
     return Object.assign({},old||{},{id:id,name:name,phone:phone,username:'phone-'+d.slice(-4),role:'accountant',device:true,active:true,pending:old?old.pending===true:true,createdAt:(old&&old.createdAt)||Date.now()});
   },
   start(a){this.me=a;try{localStorage.setItem(SK,a.id)}catch(e){}},
-  out(){this.me=null;try{localStorage.removeItem(SK)}catch(e){}location.reload()},
+  out(){this.me=null;try{localStorage.removeItem(SK)}catch(e){}
+    /* logout -> back to the first screen (Owner / Cashier, then apply / login) */
+    try{Sb.save({url:Sb.URL,key:Sb.KEY,email:''});sessionStorage.removeItem('shoppos.preRole')}catch(e){}
+    location.reload()},
   restore(){let id=null;try{id=localStorage.getItem(SK)}catch(e){}const a=id&&Store.get('accounts',id);if(a&&a.active!==false){this.me=a;return true}return false},
   owner(){return !!this.me&&this.me.role==='owner'}};
 const rndCode=()=>Math.random().toString(36).slice(2,8).toUpperCase();
@@ -4006,6 +4026,22 @@ function authScreen(saved){
   };
   const S0=()=>Store.d.settings;
   {let pr='';try{pr=sessionStorage.getItem('shoppos.preRole')||'';sessionStorage.removeItem('shoppos.preRole')}catch(e){}if(pr==='owner'||pr==='accountant')pick(pr);else draw()}
+}
+/* after a successful server login, go straight in (no second login page) */
+async function autoEnter(){
+  const A=window.__autoLogin;window.__autoLogin=null;if(!A)return false;
+  try{
+    const u=Auth.cleanPhone(A.phone).toLowerCase();let a=Auth.find(u);
+    if(!a){
+      if(A.role!=='owner'||Store.list('accounts').some(x=>x.role==='owner'))return false;
+      a=await Auth.make(A.name||u,u,A.pw,'owner');await Store.put('accounts',a);
+    }else if(await Auth.hash(A.pw,a.salt)!==a.hash){
+      const s2=uid('s');a=Object.assign({},a,{salt:s2,hash:await Auth.hash(A.pw,s2)});await Store.put('accounts',a);
+    }
+    if(a.active===false||(a.role==='owner')!==(A.role==='owner'))return false;
+    Auth.start(a);if(a.role!=='owner'&&a.pending===true)waitScreen(a);else enter();
+    return true;
+  }catch(e){console.error(e);return false}
 }
 function acctEditSheet(a,after){
   if(!a)return;
@@ -4787,7 +4823,8 @@ document.addEventListener('change',function(e){
     });
     paintChrome();
     PL.restoreAll();
-    if(Auth.restore()){if(Auth.me.pending)waitScreen(Auth.me);else enter()}else authScreen();
+    if(!(await autoEnter())){if(Auth.restore()){if(Auth.me.pending)waitScreen(Auth.me);else enter()}else authScreen()}
+    PG.done();
   });
   setInterval(()=>{if(today()!==App.lastDay){App.lastDay=today();App.paint(false);toast('နောက်တစ်နေ့သို့ ရောက်ပါပြီ — မရှင်းရသေးသော ကြွေးများကို ယခင်ရက်မှ လွှဲပြောင်းဟု မှတ်ထားပါသည်')}},30000);
   let _cw=priceCol();window.addEventListener('resize',()=>{const w=priceCol();if(w===_cw)return;_cw=w;const cb=$('#cartBox');if(App.tab==='sell'&&cb&&!cb.contains(document.activeElement))cb.innerHTML=cartHTML()});

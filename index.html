@@ -502,35 +502,6 @@ button,[data-act],.prod,.tab,.seg button,select,label{touch-action:manipulation}
 .auth .rolebtn{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 .auth .rolebtn:nth-of-type(2){animation-delay:90ms}.auth .rolebtn:nth-of-type(3){animation-delay:180ms}
 .auth h2,.auth img.lg{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
-/* subscription block screen */
-.blk{text-align:center;padding-top:max(56px,env(safe-area-inset-top))}
-.blk-ic{position:relative;width:104px;height:104px;margin:0 auto 24px;display:grid;place-items:center;border-radius:50%;background:var(--redbg);color:var(--red);animation:blkPop .7s cubic-bezier(.2,.9,.3,1.3) both}
-.blk-ic.pend{background:rgba(217,119,6,.13);color:#B45309}
-.blk-ic svg{width:46px;height:46px}
-.blk-ic svg.flip{animation:blkFlip 3.2s cubic-bezier(.6,0,.3,1) 1s infinite}
-.blk-ic svg.tick{animation:blkTick 2.4s ease-in-out 1s infinite;transform-origin:center}
-.blk-ring{position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;opacity:0;animation:blkRing 2.6s ease-out infinite}
-.blk-ring.r2{animation-delay:1.3s}
-.blk h2{margin-bottom:6px}
-.blk .blk-shop{font-size:14px;color:var(--mut);margin-bottom:10px}
-.blk .blk-msg{font-size:16px;line-height:1.7;margin:0 0 18px}
-.blk-card{background:var(--card);border:1px solid rgba(10,25,47,.1);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 6px 22px rgba(10,25,47,.07)}
-.blk-card .blk-t{font-size:13px;color:var(--mut)}
-.blk-card .blk-ph{font-size:28px;font-weight:800;letter-spacing:.5px;margin:4px 0 12px;color:var(--act);animation:blkGlow 2.4s ease-in-out infinite}
-.blk-card .rowf{justify-content:center;gap:10px}
-.blk-card .btn{min-width:130px;text-decoration:none;text-align:center}
-.blk>*:not(.blk-ic){animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
-.blk>h2{animation-delay:.15s}.blk>.blk-shop{animation-delay:.2s}.blk>.blk-msg{animation-delay:.28s}.blk>.blk-card{animation-delay:.4s}.blk>.btn{animation-delay:.5s}
-@keyframes blkPop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
-@keyframes blkRing{0%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(1.75)}}
-@keyframes blkFlip{0%,55%{transform:rotate(0)}80%,100%{transform:rotate(180deg)}}
-@keyframes blkTick{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
-@keyframes blkGlow{0%,100%{opacity:1}50%{opacity:.65}}
-@media (prefers-reduced-motion:reduce){.blk *{animation:none!important}}
-.subbar{height:8px;border-radius:99px;background:rgba(10,25,47,.1);overflow:hidden;margin:10px 0 8px}
-.subbar>i{display:block;height:100%;border-radius:99px;transform-origin:left;animation:subGrow .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes subGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-
 .btn.pri{background-image:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);background-size:250% 100%;background-position:120% 0;transition:background-position .6s,transform .15s,opacity .2s}
 .btn.pri:hover{background-position:-20% 0}
 .tab .pl svg{transition:transform .25s cubic-bezier(.2,.9,.25,1)}
@@ -637,19 +608,6 @@ button,[data-act],.prod,.tab,.seg button,select,label{touch-action:manipulation}
 <div class="cobar" id="cobar" hidden></div>
 <nav class="tabbar" id="tabbar" aria-label="ပင်မမီနူး"><div class="tabbar-in" id="tabbarIn"></div></nav>
 <div id="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:calc(var(--tabh) + 84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);z-index:300;max-width:min(92vw,420px);padding:10px 18px;border-radius:16px;background:var(--pri);color:var(--pri-fg);font-size:14px;line-height:1.6;box-shadow:0 10px 30px rgba(10,25,47,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.9,.25,1);text-align:center"></div>
-<style>#boot,#pgOv{position:fixed;inset:0;z-index:450;display:grid;place-content:center;justify-items:center;gap:16px;background:var(--bg,#fff);color:var(--fg,#0A192F);transition:opacity .3s}#boot.off,#pgOv.off{opacity:0;pointer-events:none}#pgOv{z-index:460;transition:opacity .3s}.pgr{position:relative;width:132px;height:132px}.pgr svg{display:block}.pgn{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}#boot p,#pgOv p{margin:0;font-size:14px;opacity:.7}.spin-ring{width:44px;height:44px;border-radius:50%;border:4px solid rgba(10,25,47,.12);border-top-color:#2563eb;animation:spin .8s linear infinite}#boot p{margin:0;font-size:14px;opacity:.7}@media (prefers-reduced-motion:reduce){.spin-ring{animation-duration:2.4s}}</style><div id="boot" role="status" aria-live="polite"></div><script>window.PG=(function(){var C=326.73,ov=null;
-function html(l){return '<div class="pgr"><svg viewBox="0 0 120 120" width="132" height="132"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(120,130,150,.22)" stroke-width="8"/><circle class="pgc" cx="60" cy="60" r="52" fill="none" stroke="#2563eb" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73" transform="rotate(-90 60 60)"/></svg><b class="pgn">0%</b></div><p class="pgt">'+(l||'Server နှင့် ချိတ်ဆက်နေသည်...')+'</p>'}
-function run(h){if(h._pg)return h._pg;var p=0,n=h.querySelector('.pgn'),c=h.querySelector('.pgc'),t;
-function paint(){var v=Math.min(100,Math.round(p));if(n)n.textContent=v+'%';if(c)c.style.strokeDashoffset=C*(1-p/100)}
-t=setInterval(function(){p+=(92-p)*0.045+0.08;if(p>99)p=99;paint()},70);
-var o={stop:function(){clearInterval(t)},finish:function(){return new Promise(function(res){clearInterval(t);t=setInterval(function(){p+=Math.max(2,(100-p)/3);if(p>=100){p=100;paint();clearInterval(t);setTimeout(res,260)}else paint()},30)})}};
-h._pg=o;return o}
-return{html:html,run:run,
-show:function(l){if(ov&&ov.parentNode){if(l)this.label(l);return}ov=document.createElement('div');ov.id='pgOv';ov.setAttribute('role','status');ov.innerHTML=html(l);document.body.appendChild(ov);run(ov)},
-label:function(l){var e=ov&&ov.querySelector('.pgt');if(e)e.textContent=l},
-done:function(){var o=ov;if(!o)return Promise.resolve();ov=null;return o._pg.finish().then(function(){o.classList.add('off');setTimeout(function(){if(o.parentNode)o.parentNode.removeChild(o)},300)})},
-hide:function(){var o=ov;ov=null;if(o){if(o._pg)o._pg.stop();if(o.parentNode)o.parentNode.removeChild(o)}}}})();
-(function(){var b=document.getElementById("boot");b.innerHTML=PG.html("ချိတ်ဆက်နေသည်...");PG.run(b)})();window.bootHide=function(){var b=document.getElementById("boot");if(!b||b._hid)return;b._hid=1;var go=function(){b.classList.add("off");setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b)},350)};if(b._pg)b._pg.finish().then(go);else go()};setTimeout(function(){var b=document.getElementById('boot');if(!b||b._hid||b.classList.contains('off'))return;if(b._pg)b._pg.stop();b.innerHTML='<p style="font-size:16px;font-weight:700;opacity:1">ချိတ်ဆက်၍ မရသေးပါ</p><p>အင်တာနက် စစ်ပြီး ပြန်ချိတ်ကြည့်ပါ</p><button type="button" style="padding:12px 22px;border:0;border-radius:12px;background:#2563eb;color:#fff;font:inherit;font-weight:700" onclick="location.reload()">ပြန်ချိတ်မည်</button>'},12000);</script>
 <div id="auth" hidden></div>
 <div id="printArea"></div><div id="syncPg" hidden></div>
 
@@ -756,40 +714,10 @@ const Dl={async save(o){
 }};
 const Sb={
   K:'shoppos.sbcfg',
-  SQL:'',
+  SQL:"create table if not exists public.kv (\n  collection text not null,\n  id text not null,\n  data jsonb not null,\n  updated_at timestamptz not null default now(),\n  primary key (collection, id)\n);\nalter table public.kv enable row level security;\ndrop policy if exists pos_all on public.kv;\ncreate policy pos_all on public.kv for all to anon using (true) with check (true);\ndo $$ begin if not exists (select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='kv') then alter publication supabase_realtime add table public.kv; end if; end $$;\nalter table public.kv replica identity full;",
   LIB:['vendor/supabase.min.js','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js'],
-  URL:'https://ngdpngcdkowozbfqgpuv.supabase.co',
-  CONTACT:'09682222347',
-  live(s){return (s.status==='active'||s.status==='trial')&&!(s.expires_at&&new Date(s.expires_at)<new Date())},
-  /* animated full-screen notice when the shop is suspended / expired / waiting for approval */
-  blockScreen(s,o){try{PG.hide()}catch(e){}
-    o=o||{};try{bootHide()}catch(x){}
-    const el=document.getElementById('auth'),key=String(s.status)+'|'+String(s.expires_at||'');
-    if(el.dataset.blk===key&&el.querySelector('.blk'))return;
-    el.dataset.blk=key;
-    document.body.classList.add('noauth');el.hidden=false;
-    const e2=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const ph=this.CONTACT,tg='https://t.me/+95'+ph.replace(/^0/,'');
-    const pend=s.status==='pending',rej=s.status==='rejected',ban=s.status==='banned',kick=s.status==='kicked',over=s.status==='over';
-    const title=kick?'ဤစက်ကို ဖြုတ်ချလိုက်ပါပြီ':over?'စက်အရေအတွက် ပြည့်နေပါသည်':ban?'ဤအကောင့်ကို ပိတ်ထားပါသည်':pend?'Admin ခွင့်ပြုချက် စောင့်နေပါသည်':rej?'လျှောက်လွှာကို ပယ်ချထားပါသည်':'သက်တမ်းကုန်ဆုံးထားပါပြီ';
-    const msg=kick?'ဆိုင်ပိုင်ရှင် / Admin က ဤစက်ကို ထွက်ခိုင်းထားပါသည်။ ပြန်သုံးလိုလျှင် "ပြန်ဝင်မည်" ကို နှိပ်ပါ။':over?'ဤဆိုင်အတွက် ခွင့်ပြုထားသော စက် '+(s.max||'')+' လုံး ပြည့်နေပါသည်။ အခြားစက်တစ်လုံး ထွက်သွားလျှင် အလိုအလျောက် ဝင်နိုင်ပါမည်။ စက်ပိုလိုလျှင် Admin ကို ဆက်သွယ်ပါ။':ban?'ဆိုင်ပိုင်ရှင်က ဤအကောင့်ကို ပိတ်ထားပါသည်။ ပြန်ဖွင့်ပေးသည်နှင့် အလိုအလျောက် ဝင်နိုင်ပါမည်။':pend?'ခွင့်ပြုပြီးသည်နှင့် ဖုန်းနံပါတ် / စကားဝှက်ဖြင့် ဝင်နိုင်ပါမည်။ အမြန်ခွင့်ပြုစေလိုလျှင် ဆက်သွယ်ပါ။':rej?'အသေးစိတ် သိလိုလျှင် Admin ကို ဆက်သွယ်ပါ။':'သက်တမ်းတိုးရန် '+ph+' (Telegram/phone) ကို ဆက်သွယ်ပါ';
-    const icon=(ban||kick)?'<svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>':pend?'<svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
-      :'<svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12M6 22h12"/><path d="M17 22v-3.2a2 2 0 0 0-.6-1.4L12 13l-4.4 4.4a2 2 0 0 0-.6 1.4V22"/><path d="M7 2v3.2a2 2 0 0 0 .6 1.4L12 11l4.4-4.4a2 2 0 0 0 .6-1.4V2"/></svg>';
-    el.innerHTML='<div class="auth blk" role="alert"><div class="blk-ic'+(pend?' pend':'')+'"><span class="blk-ring"></span><span class="blk-ring r2"></span>'+icon+'</div>'
-      +'<h2>'+title+'</h2>'+(s.name?'<div class="blk-shop">'+e2(s.name)+'</div>':'')+'<p class="blk-msg">'+msg+'</p>'
-      +((ban||kick)?'':'<div class="blk-card"><div class="blk-t">'+(pend?'ဆက်သွယ်ရန်':'သက်တမ်းတိုးရန် ဆက်သွယ်ပါ')+'</div><div class="blk-ph">'+ph+'</div>'
-      +'<div class="rowf"><a class="btn pri" href="tel:'+ph+'">ဖုန်းခေါ်မည်</a><a class="btn" href="'+tg+'" target="_blank" rel="noopener">Telegram</a></div></div>')
-      +'<button type="button" class="btn block" id="blkRe">'+(kick?'ပြန်ဝင်မည်':'ပြန်စစ်မည်')+'</button>'
-      +(o.back?'<button type="button" class="btn block out" id="blkBk" style="margin-top:10px">← ပြန်သွားမည်</button>':'')+'</div>';
-    el.querySelector('#blkRe').onclick=kick?async()=>{const b=el.querySelector('#blkRe');b.disabled=true;try{const db=await Store.client();const r=await db.rpc('reclaim_device',{p_device:Store.devId()});if(r&&r.data&&r.data.ok){location.reload();return}b.textContent='စက်အရေအတွက် ပြည့်နေသည်'}catch(x){b.textContent='ချိတ်ဆက်၍ မရပါ'}setTimeout(()=>{b.disabled=false;b.textContent='ပြန်ဝင်မည်'},2500)}:()=>location.reload();
-    if(o.back)el.querySelector('#blkBk').onclick=()=>{delete el.dataset.blk;o.back()};
-  },
-  phoneNorm(p){let d=String(p||'').replace(/\D/g,'');if(/^959\d{7,9}$/.test(d))d='0'+d.slice(2);else if(/^9\d{7,9}$/.test(d))d='0'+d;return d},
-  emailOf(v){v=String(v||'').trim();return v.indexOf('@')>0?v.toLowerCase():this.phoneNorm(v)+'@pos.shop'},
-  async verifyPw(phone,pw){await this.lib();const cl=window.supabase.createClient(this.URL,this.KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});const r=await cl.auth.signInWithPassword({email:this.emailOf(phone),password:pw});if(r.error)return false;try{await cl.auth.signOut({scope:'local'})}catch(x){}return true},
-  phoneOf(e){const m=/^(\d+)@pos\.shop$/.exec(String(e||''));return m?m[1]:String(e||'')},
-  KEY:'sb_publishable_LJLquuIMRJTiUee_1KN1xQ_06ShRrD6',
-  cfg(){let c=null;try{c=JSON.parse(localStorage.getItem(this.K)||'null')}catch(e){}if(c&&c.local)return c;return {url:this.URL,key:this.KEY,email:(c&&c.email)||''}},
+  DEFAULT:null,
+  cfg(){let c=null;try{c=JSON.parse(localStorage.getItem(this.K)||'null')}catch(e){}return c||this.DEFAULT},
   save(c){try{localStorage.setItem(this.K,JSON.stringify(c))}catch(e){}},
   clear(){try{localStorage.removeItem(this.K)}catch(e){}},
   norm(u){u=String(u||'').trim().replace(/\/+$/,'').replace(/\/rest\/v1$/,'');if(u&&!/^https?:\/\//i.test(u))u='https://'+u;return u},
@@ -809,119 +737,47 @@ const Sb={
   },
   async connect(c){
     await this.lib();
-    const cl=window.supabase.createClient(c.url,c.key,{auth:{persistSession:true,autoRefreshToken:false,detectSessionInUrl:false}});
-    if(c.pw!=null){
-      const a=await cl.auth.signInWithPassword({email:c.email,password:c.pw});
-      if(a.error)throw a.error;
-    }else{
-      const g=await cl.auth.getSession();
-      if(!(g&&g.data&&g.data.session)){
-        if(g&&g.error&&(g.error.name==='AuthRetryableFetchError'||isNetErr(g.error)))throw new TypeError('Failed to fetch');
-        throw Object.assign(new Error('NOAUTH'),{code:'NOAUTH'});
-      }
-    }
+    const cl=window.supabase.createClient(c.url,c.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
     const r=await cl.from('kv').select('id').limit(1);
-    if(r.error){
-      /* blocked by RLS: find out why (suspended / expired / pending) so we can show a proper screen */
-      if(r.error.code==='42501'||/row-level security|permission denied/i.test(String(r.error.message||''))){
-        let row=null;try{const q=await cl.from('shops').select('name,status,expires_at').limit(1);row=q&&q.data&&q.data[0]}catch(x){}
-        if(row&&!Sb.live(row))throw Object.assign(new Error('BLOCKED'),{code:'BLOCKED',shop:row});
-        try{const h=await cl.rpc('heartbeat');if(h&&h.data&&h.data.banned)throw Object.assign(new Error('BLOCKED'),{code:'BLOCKED',shop:{name:h.data.name,status:'banned'}})}catch(x){if(x&&x.code==='BLOCKED')throw x}
-      }
-      throw r.error;
-    }
+    if(r.error)throw r.error;
     return cl;
   },
   explain(e){
     const m=String((e&&(e.message||e.error_description))||e||''),c=String((e&&e.code)||'');
     if(m==='lib')return 'Supabase library ဖွင့်၍ မရပါ — အင်တာနက် ချိတ်ထားခြင်း ရှိမရှိ စစ်ပါ';
-    if(c==='42P01'||c==='PGRST205'||/does not exist|schema cache/i.test(m))return 'Supabase setup မပြီးသေးပါ (table မရှိ) — Admin ကို ဆက်သွယ်ပါ';
-    if(m==='NOAUTH')return 'ဆိုင်ပိုင်ရှင် ဖုန်းနံပါတ်/စကားဝှက် ဖြင့် ဝင်ရန် လိုပါသည်';
-    if(m==='BLOCKED')return 'သက်တမ်းကုန်ဆုံးထားပါပြီ — သက်တမ်းတိုးရန် '+this.CONTACT+' (Telegram/phone) ကို ဆက်သွယ်ပါ';
-    if(/invalid login credentials/i.test(m))return 'ဖုန်းနံပါတ် သို့မဟုတ် စကားဝှက် မှားနေပါသည်';
-    if(c==='42501'||/row-level security|permission denied/i.test(m))return 'ခွင့်ပြုချက် မရှိပါ — ဆိုင်အကောင့် ပိတ်ထားခြင်း၊ သက်တမ်းကုန်ခြင်း သို့မဟုတ် Admin ဘက်မှ ဆိုင်နှင့် မချိတ်ရသေးခြင်း ဖြစ်နိုင်ပါသည်';
+    if(c==='42P01'||c==='PGRST205'||/does not exist|schema cache/i.test(m))return 'Table (kv) မရှိသေးပါ — အောက်က SQL ကို Supabase ၏ SQL Editor တွင် Run ပြီးမှ ပြန်ချိတ်ပါ';
+    if(c==='42501'||/row-level security|permission denied/i.test(m))return 'ခွင့်ပြုချက် မရှိပါ — အောက်က SQL (policy စာကြောင်း) ကို Run ထားရန် လိုပါသည်';
     if(/invalid api key|jwt|apikey/i.test(m)||c==='PGRST301')return 'Key မမှန်ပါ — Project Settings › API ထဲက anon public key ကို ထည့်ပါ';
     if(/failed to fetch|networkerror|load failed/i.test(m))return 'ချိတ်ဆက်၍ မရပါ — URL မှန်မမှန်နှင့် အင်တာနက်ကို စစ်ပါ';
     return 'ချိတ်ဆက်၍ မရပါ ('+m+')';
   },
-  /* first-run / reconnect screen: role first (Owner / Cashier), then login or apply / pair. resolves with a cfg ({url,key,email}) */
+  /* first-run / reconnect screen. resolves with a cfg ({url,key} or {local:1}) */
   setup(err){
     return new Promise(resolve=>{
-      bootHide();const el=document.getElementById('auth');
+      const el=document.getElementById('auth'),old=this.cfg()||{};
       document.body.classList.add('noauth');el.hidden=false;
       const e2=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-      let role=null,tab='in',msg=err||'';
-      const q=s=>el.querySelector(s),v=id=>{const x=q('#'+id);return x?x.value.trim():''};
-      const fld=(id,l,t)=>'<div class="field"><label class="lbl" for="'+id+'">'+l+'</label><input class="inp" id="'+id+'" type="'+(t||'text')+'" autocomplete="off" autocapitalize="none"></div>';
-      const call=async(fn,body)=>{
-        await this.lib();
-        const cl=window.supabase.createClient(Sb.URL,Sb.KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
-        const r=await cl.functions.invoke(fn,{body:body});
-        if(r.error||(r.data&&r.data.error)){let m=(r.data&&r.data.error)||r.error.message;try{m=(await r.error.context.json()).error||m}catch(x){}
-          if(/not found|404|failed to send|FunctionsFetchError/i.test(String(m)))m='Server function ('+fn+') မရှိသေးပါ — Admin ကို ဆက်သွယ်ပါ';
-          throw new Error(m)}
-        return r.data;
+      el.innerHTML='<div class="auth"><h2>Supabase ချိတ်ဆက်ရန်</h2><p class="mut" style="text-align:center;margin-bottom:14px">ဒေတာများကို Supabase တွင် သိမ်းပြီး ဖုန်းအားလုံး တူညီစွာ မြင်ရပါမည်။ ပထမဆုံးအကြိမ် တစ်ခါသာ ထည့်ရပါမည်။</p>'
+       +'<div class="field"><label class="lbl" for="sbU">Supabase Project URL</label><input class="inp" id="sbU" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://xxxx.supabase.co" value="'+e2(old.url||'https://hlssypwqvvveuilhdsto.supabase.co')+'"></div>'
+       +'<div class="field"><label class="lbl" for="sbK">anon public key</label><input class="inp" id="sbK" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="eyJhbGciOi... (သို့) sb_publishable_..." value="'+e2(old.key||'')+'"></div>'
+       +'<p class="w sm" id="sbE" style="min-height:22px">'+e2(err||'')+'</p>'
+       +'<button type="button" class="btn pri block" id="sbGo">ချိတ်ဆက်မည်</button>'
+       +'<details style="margin-top:16px"><summary style="cursor:pointer;font-weight:600">ပထမဆုံး တစ်ခါ လုပ်ရန် — SQL (Supabase › SQL Editor)</summary><p class="sub" style="margin:8px 0">အောက်က SQL ကို ကူးပြီး SQL Editor တွင် Run လိုက်ပါ။ URL နှင့် key ကို Project Settings › API တွင် တွေ့ပါမည်။</p><pre id="sbSql" style="white-space:pre-wrap;word-break:break-all;font-size:12px;background:var(--card,#f3f4f6);border:1px solid var(--line,#ddd);border-radius:12px;padding:10px;user-select:all">'+e2(this.SQL)+'</pre><button type="button" class="btn s" id="sbCp" style="margin-top:8px">SQL ကူးမည်</button></details></div>';
+      const q=s=>el.querySelector(s);
+      q('#sbCp').onclick=async()=>{try{await navigator.clipboard.writeText(Sb.SQL);q('#sbCp').textContent='ကူးပြီးပါပြီ'}catch(x){const r=document.createRange();r.selectNodeContents(q('#sbSql'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}};
+      q('#sbGo').onclick=async()=>{
+        const url=Sb.norm(q('#sbU').value),key=q('#sbK').value.trim(),E=q('#sbE'),b=q('#sbGo');
+        if(!url||!key){E.textContent='URL နှင့် key နှစ်ခုလုံး ထည့်ပါ';return}
+        b.disabled=true;b.textContent='ချိတ်ဆက်နေသည်...';E.textContent='';
+        const c={url:url,key:key};
+        try{await Sb.connect(c);Sb.save(c);el.hidden=true;resolve(c)}
+        catch(x){console.error(x);E.textContent=Sb.explain(x);b.disabled=false;b.textContent='ချိတ်ဆက်မည်'}
       };
-      const login=async(phone,pw,nm)=>{
-        const c={url:Sb.URL,key:Sb.KEY,email:Sb.emailOf(phone)};
-        await Sb.connect(Object.assign({pw:pw},c));
-        Sb.save(c);try{sessionStorage.setItem('shoppos.preRole',role)}catch(x){}
-        window.__autoLogin={phone:phone,pw:pw,role:role,name:nm||''};
-        el.hidden=true;resolve(c);
-      };
-      const draw=()=>{
-        if(!role){
-          el.innerHTML='<div class="auth"><h2>ဆိုင် POS</h2><p class="mut" style="text-align:center;margin-bottom:18px">ဝင်ရောက်မည့်သူ ဘယ်သူလဲ ရွေးပါ</p>'
-           +'<button type="button" class="rolebtn" data-r="owner"><span><b>ဆိုင်ပိုင်ရှင် (Owner)</b><small>အကောင့်ဝင်မည် / အကောင့်အသစ် လျှောက်မည်</small></span></button>'
-           +'<button type="button" class="rolebtn" data-r="accountant" style="margin-top:10px"><span><b>ငွေကိုင် (Cashier)</b><small>အကောင့်ဝင်မည် / Pair code ဖြင့် ဖွင့်မည်</small></span></button>'
-           +(msg?'<p class="w sm" style="text-align:center;margin-top:12px">'+e2(msg)+'</p>':'')+'</div>';
-          el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{role=b.dataset.r;tab='in';msg='';draw()});return;
-        }
-        const own=role==='owner',up=tab==='up';
-        el.innerHTML='<div class="auth"><h2>'+(own?'ဆိုင်ပိုင်ရှင် (Owner)':'ငွေကိုင် (Cashier)')+'</h2>'
-         +'<div class="seg" style="margin:10px 0 14px"><button type="button" id="tIn" aria-pressed="'+!up+'">ဝင်ရောက်မည်</button><button type="button" id="tUp" aria-pressed="'+up+'">'+(own?'အကောင့်လျှောက်မည်':'Pair code ဖြင့်ဖွင့်မည်')+'</button></div>'
-         +(up?(own?fld('sbS','ဆိုင်အမည်')+fld('sbN','ပိုင်ရှင်အမည်'):fld('sbC','Pair code (ဆိုင်ပိုင်ရှင်ထံမှ ယူပါ)')+fld('sbN','အမည်')):'')
-         +fld('sbM','ဖုန်းနံပါတ်','tel')+fld('sbP','စကားဝှက်','password')+(up?fld('sbP2','စကားဝှက် ထပ်ရိုက်ပါ','password'):'')
-         +'<p class="w sm" id="sbE" style="min-height:22px">'+e2(msg)+'</p><button type="button" class="btn pri block" id="sbGo">'+(up?(own?'လျှောက်လွှာ ပို့မည်':'အကောင့် ဖွင့်မည်'):'ဝင်မည်')+'</button>'
-         +'<button type="button" class="btn block" id="sbBk" style="margin-top:10px">← ပြန်ရွေးမည်</button></div>';
-        q('#tIn').onclick=()=>{tab='in';msg='';draw()};q('#tUp').onclick=()=>{tab='up';msg='';draw()};
-        q('#sbBk').onclick=()=>{role=null;msg='';draw()};
-        q('#sbGo').onclick=async()=>{
-          const E=q('#sbE'),b=q('#sbGo'),ph=v('sbM'),pw=q('#sbP').value,digits=ph.replace(/\D/g,'');
-          const bad=m=>{E.textContent=m};
-          if(digits.length<6){bad('ဖုန်းနံပါတ် မှန်ကန်စွာ ထည့်ပါ');return}
-          if(pw.length<6){bad('စကားဝှက် အနည်းဆုံး ၆ လုံး လိုပါသည်');return}
-          if(up){
-            if(pw!==q('#sbP2').value){bad('စကားဝှက် နှစ်ခု မတူပါ');return}
-            if(!v('sbN')){bad('အမည် ထည့်ပါ');return}
-            if(own&&!v('sbS')){bad('ဆိုင်အမည် ထည့်ပါ');return}
-            if(!own&&!v('sbC')){bad('Pair code ထည့်ပါ');return}
-          }
-          b.disabled=true;b.textContent='Server နှင့် ချိတ်ဆက်နေသည်...';E.textContent='';PG.show(up?'လျှောက်လွှာ ပို့နေသည်...':'Server နှင့် ချိတ်ဆက်နေသည်...');
-          try{
-            if(!up){await login(ph,pw);return}
-            if(own){await call('apply-shop',{name:v('sbS'),owner_name:v('sbN'),phone:ph,email:Sb.emailOf(ph),password:pw});
-              PG.label('အကောင့်ဝင်နေသည်...');
-              try{await login(ph,pw,v('sbN'));return}catch(x2){
-                if(x2&&x2.code==='BLOCKED'&&x2.shop){PG.hide();Sb.blockScreen(x2.shop,{back:()=>{msg='';draw()}});return}
-                PG.hide();tab='in';msg='လျှောက်လွှာ ပို့ပြီးပါပြီ — Admin ခွင့်ပြုပြီးလျှင် ဖုန်းနံပါတ် / စကားဝှက်ဖြင့် "ဝင်ရောက်မည်" မှ ဝင်နိုင်ပါမည်';draw();return}}
-            await call('pair-cashier',{code:v('sbC').toUpperCase(),name:v('sbN'),phone:ph,email:Sb.emailOf(ph),password:pw});
-            PG.label('အကောင့်ဝင်နေသည်...');await login(ph,pw,v('sbN'));
-          }catch(x){
-            console.error(x);PG.hide();
-            if(x&&x.code==='BLOCKED'&&x.shop){Sb.blockScreen(x.shop,{back:()=>{msg='';draw()}});return}
-            const c=String((x&&x.code)||'');
-            E.textContent=(c==='42501'&&!up&&own)?'Admin ခွင့်ပြုချက် မရသေးပါ (သို့) ဆိုင်ပိတ်ထားပါသည်':(up?String((x&&x.message)||x):Sb.explain(x));
-            b.disabled=false;b.textContent=up?(own?'လျှောက်လွှာ ပို့မည်':'အကောင့် ဖွင့်မည်'):'ဝင်မည်';
-          }
-        };
-      };
-      draw();
     });
   }
 };
 /* link like  https://yoursite/#sb=...  lets cashier phones skip typing the URL/key */
-(function(){try{const m=/[#&]sb=([^&]+)/.exec(location.hash||'');if(m){const c=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));if(c&&c.url&&c.key)Sb.save({url:Sb.norm(c.url),key:c.key,email:c.email||''});history.replaceState(null,'',location.pathname+location.search)}}catch(e){}})();
+(function(){try{const m=/[#&]sb=([^&]+)/.exec(location.hash||'');if(m){const c=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));if(c&&c.url&&c.key)Sb.save({url:Sb.norm(c.url),key:c.key});history.replaceState(null,'',location.pathname+location.search)}}catch(e){}})();
 window.addEventListener('error',e=>{console.error(e.error||e.message);try{toast('တစ်ခုခု မှားယွင်းသွားပါသည် — ထပ်စမ်းကြည့်ပါ')}catch(x){}});
 window.addEventListener('unhandledrejection',e=>{console.error(e.reason);try{e.preventDefault();toast('လုပ်ဆောင်၍ မရပါ ('+((e.reason&&e.reason.message)||e.reason||'error')+')')}catch(x){}});
 
@@ -984,9 +840,9 @@ const Store={
     try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
     let cfg=Sb.cfg(),err='';
     for(;;){
-      if(!cfg||(!cfg.local&&(!cfg.url||!cfg.key||!cfg.email))){cfg=await Sb.setup(err);err=''}
+      if(!cfg||(!cfg.local&&(!cfg.url||!cfg.key))){cfg=await Sb.setup(err);err=''}
       if(cfg.local){this.mode='local';this.pk='state:local';await this.loadCache();this.watchPage();return}
-      this.cfg=cfg;this.pk='state:'+cfg.url+(cfg.email?'|'+String(cfg.email).toLowerCase():'');
+      this.cfg=cfg;this.pk='state:'+cfg.url;
       const had=await this.loadCache();
       this.mode='cloud';
       if(had){
@@ -996,27 +852,16 @@ const Store={
       }
       /* first run on this phone: needs internet once to download the shop data */
       try{
-        {bootHide();document.body.classList.add('noauth');PG.show('Server နှင့် ချိတ်ဆက်နေသည်...')}
-        await Promise.race([Sb.connect(cfg),new Promise((_,rj)=>setTimeout(()=>rj(new TypeError('Failed to fetch')),20000))]);
+        await Sb.connect(cfg);
         const all=await this.loadAll();this.apply(all);
         await this.migrateLocal();
         this.synced=true;this.lastSync=Date.now();this.persist();
         this.start();return;
       }catch(e){
         console.error(e);this.db=null;this.mode='local';
-        if(isNetErr(e)){await this.retryScreen(Sb.explain(e));continue}
-        if(e&&e.code==='BLOCKED'&&e.shop){Sb.blockScreen(e.shop);await new Promise(()=>{})}
         err=isNetErr(e)?'ပထမဆုံးအကြိမ် အင်တာနက် လိုအပ်ပါသည် — အင်တာနက်ချိတ်ပြီး ထပ်ကြိုးစားပါ။ ('+Sb.explain(e)+')':Sb.explain(e);cfg=null;
       }
     }
-  },
-  /* first connection failed (no internet / server down): say so and let the user try again */
-  retryScreen(msg){
-    return new Promise(res=>{
-      PG.hide();bootHide();const el=document.getElementById('auth');document.body.classList.add('noauth');el.hidden=false;
-      el.innerHTML='<div class="auth"><h2>ချိတ်ဆက်၍ မရပါ</h2><p class="w" style="text-align:center;margin:14px 0">'+esc(msg)+'</p><p class="mut" style="text-align:center">ပထမဆုံးအကြိမ် ဖွင့်ရန် အင်တာနက် လိုအပ်ပါသည်</p><button type="button" class="btn pri block" id="rtBtn" style="margin-top:16px">'+ico('refresh')+'ပြန်ချိတ်မည်</button></div>';
-      el.querySelector('#rtBtn').onclick=()=>{el.innerHTML='';PG.show('Server နှင့် ချိတ်ဆက်နေသည်...');res()};
-    });
   },
   /* data made in 'this device only' mode -> queue it for upload once, when Supabase is connected for the first time */
   async migrateLocal(){
@@ -1066,61 +911,8 @@ const Store={
     if(this.db)return this.db;
     await Sb.lib();
     const to=(u,o)=>{o=o||{};if(o.signal)return fetch(u,o);const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);return fetch(u,Object.assign({},o,{signal:ctl.signal})).finally(()=>clearTimeout(t))};
-    this.db=window.supabase.createClient(this.cfg.url,this.cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false},global:{fetch:to}});
-    const gs=await this.db.auth.getSession(),ses=gs&&gs.data&&gs.data.session;
-    if(!ses){
-      this.db=null;
-      if(gs&&gs.error&&(gs.error.name==='AuthRetryableFetchError'||isNetErr(gs.error)))throw new TypeError('Failed to fetch');
-      throw Object.assign(new Error('NOAUTH'),{code:'NOAUTH'});
-    }
-    try{this.db.realtime.setAuth(ses.access_token)}catch(e){}
+    this.db=window.supabase.createClient(this.cfg.url,this.cfg.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{fetch:to}});
     return this.db;
-  },
-  /* session lost (signed out / refresh token revoked): ask for the shop account again */
-  async relogin(){
-    if(this._rl)return;
-    if(typeof Auth==='undefined'||!Auth.me){setTimeout(()=>this.relogin(),3000);return}
-    this._rl=1;
-    try{await Sb.setup('ဆိုင်ပိုင်ရှင် ဖုန်းနံပါတ်/စကားဝှက် ဖြင့် ပြန်ဝင်ပါ')}catch(e){}
-    finally{this._rl=0;document.body.classList.remove('noauth');this.db=null}
-    this.sync();
-  },
-  /* the Super Admin can pause a shop: show a blocking screen while it is not active/trial or has expired */
-  async gate(db){
-    let r;try{r=await db.from('shops').select('name,status,expires_at').limit(1)}catch(e){return}
-    const s=r&&r.data&&r.data[0];if(!s)return;
-    this.setSub(s);
-    if(Sb.live(s)){if(this.blocked===1)location.reload();return}
-    this.blocked=1;bootHide();Sb.blockScreen(s);
-    throw Object.assign(new Error('BLOCKED'),{code:'BLOCKED'});
-  },
-  subKey(){return 'shoppos.sub:'+String((this.cfg&&this.cfg.email)||'').toLowerCase()},
-  setSub(s){this.sub={name:s.name,status:s.status,expires_at:s.expires_at,at:Date.now()};try{localStorage.setItem(this.subKey(),JSON.stringify(this.sub))}catch(e){}},
-  getSub(){if(!this.sub){try{this.sub=JSON.parse(localStorage.getItem(this.subKey())||'null')}catch(e){}}return this.sub},
-  async refreshSub(){try{const db=await this.client();const r=await db.from('shops').select('name,status,expires_at').limit(1);const s=r&&r.data&&r.data[0];if(s)this.setSub(s)}catch(e){}return this.getSub()},
-  /* every ~10 s: tell the server "this account is online" and learn at once if the account was banned / the shop was paused */
-  async beat(){
-    if(this.mode!=='cloud'||this._beat||(this._bt&&Date.now()-this._bt<2000))return;
-    this._beat=1;this._bt=Date.now();
-    try{
-      const db=await this.client();
-      const r=await db.rpc('heartbeat',{p_device:this.devId(),p_label:this.devLabel()});
-      const h=r&&!r.error&&r.data;if(!h||!h.ok)return;
-      this.setSub({name:h.name,status:h.status,expires_at:h.expires_at});
-      if(h.banned){this.blocked='ban';Sb.blockScreen({name:h.name,status:'banned'});return}
-      if(!Sb.live(h)){this.blocked=1;Sb.blockScreen(h);return}
-      if(h.kicked){this.blocked='dev';Sb.blockScreen({name:h.name,status:'kicked'});return}
-      if(h.over){this.blocked='dev';Sb.blockScreen({name:h.name,status:'over',max:h.max_devices});return}
-      if(this.blocked)location.reload();
-    }catch(e){}finally{this._beat=0}
-  },
-  devId(){let d='';try{d=localStorage.getItem('shoppos.devid')||''}catch(e){}if(!d){d='d'+Math.random().toString(36).slice(2,12);try{localStorage.setItem('shoppos.devid',d)}catch(e){}}return d},
-  devLabel(){const u=navigator.userAgent||'';const k=/iPhone|iPad/.test(u)?'iPhone/iPad':/Android/.test(u)?(/Mobile/.test(u)?'Android Phone':'Android Tablet'):/Windows/.test(u)?'Windows PC':/Mac/.test(u)?'Mac':'Browser';return k},
-  listenCtl(){
-    try{
-      if(this.ch2){try{this.db.removeChannel(this.ch2)}catch(e){}this.ch2=null}
-      this.ch2=this.db.channel('pos-ctl-'+Math.random().toString(36).slice(2,7)).on('postgres_changes',{event:'*',schema:'public',table:'shops'},()=>this.beat()).subscribe();
-    }catch(e){}
   },
   async loadAll(){
     const db=await this.client();
@@ -1195,7 +987,6 @@ const Store={
           this.again=false;
           this.pg={up:0,upT:0,dn:0,dnT:0};paintPg();
           const db=await this.client();
-          await this.gate(db);
           await this.flush(db);
           const all=await this.loadAll();
           const before=JSON.stringify([COLLS.map(c=>this.d[c]),this.d.settings]);
@@ -1211,9 +1002,7 @@ const Store={
         if(wasOff&&(had||this.hadPending)){toast('အင်တာနက် ပြန်ရပြီ — ဒေတာ ချိန်ညှိပြီးပါပြီ')}
         this.hadPending=false;
       }catch(e){
-        if(e&&e.code==='NOAUTH'){this.online=true;this.syncErr=Sb.explain(e);setTimeout(()=>this.relogin(),0)}
-        else if(e&&e.code==='BLOCKED'){this.online=true;this.syncErr=Sb.explain(e)}
-        else if(isNetErr(e)){this.online=false;this.syncErr=''}
+        if(isNetErr(e)){this.online=false;this.syncErr=''}
         else{this.online=true;this.syncErr=Sb.explain(e);console.error(e)}
         if(this.pendingCount())this.hadPending=true;
       }finally{this.run=null;paintChrome();this.pg.end=true;this.pg.done=this.online&&!this.syncErr;paintPg()}
@@ -1228,14 +1017,13 @@ const Store={
     this.watchPage();
     window.addEventListener('online',()=>{this.online=true;paintChrome();this.sync()});
     window.addEventListener('offline',()=>{this.online=false;paintChrome()});
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden){this.sync();this.beat()}});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.sync()});
     setInterval(()=>{
       if(this.run)return;
       if(this.pendingCount()>0||!this.online||this.syncErr){this.sync();return}
       if(!document.hidden&&Date.now()-this.lastSync>(this.rt==='live'?60000:15000))this.sync();
     },10000);
     paintChrome();
-    setInterval(()=>this.beat(),10000);this.beat();
     this.sync();
   },
   watchPage(){
@@ -1245,7 +1033,6 @@ const Store={
   },
   listen(){
     try{
-      this.listenCtl();
       if(this.ch){const o=this.ch;this.ch=null;try{this.db.removeChannel(o)}catch(e){}}
       clearTimeout(this.rtT);
       const ch=this.db.channel('pos-kv-'+Math.random().toString(36).slice(2,7)).on('postgres_changes',{event:'*',schema:'public',table:'kv'},p=>this.onChange(p));
@@ -2527,10 +2314,55 @@ function catBar(key){
 }
 const catMatch=(p,v)=>!v||(v===CAT_NONE?!(p.cat||'').trim():(p.cat||'').trim()===v);
 function unitList(){const a=(Store.d.settings.units||[]).slice();Store.list('products').forEach(p=>{const u=(p.unit||'').trim();if(u&&a.indexOf(u)<0)a.push(u)});return a}
+/* ---- ပစ္စည်းအမည် ထပ်/ဆင်တူ စစ်ဆေးခြင်း ---- */
+function dupKey(s){
+  return String(s||'').normalize('NFC').toLowerCase()
+    .replace(/[\u200B-\u200D\uFEFF]/g,'')
+    .replace(/[၀-၉]/g,c=>String(c.charCodeAt(0)-0x1040))
+    .replace(/ဝ/g,'0') /* ဝ နှင့် ၀ မှားရိုက်တတ်သည် */
+    .replace(/(\D)\.|\.(?!\d)/g,'$1')
+    .replace(/[\s\-_,()\[\]{}'"၊။·:|]/g,'');
+}
+function editDist(a,b){
+  let prev=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){const cur=[i];for(let j=1;j<=b.length;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur}
+  return prev[b.length];
+}
+function dupMatches(name,exceptId){
+  const k=dupKey(name);if(!k)return [];
+  const nums=x=>(x.match(/\d+(\.\d+)?/g)||[]).join('|');
+  const out=[];
+  Store.list('products').forEach(p=>{
+    if(p.id===exceptId)return;
+    const o=dupKey(p.name);if(!o)return;
+    if(o===k){out.push({p:p,same:true,score:2});return}
+    if(nums(o)!==nums(k))return; /* အရွယ်အစား/ဂဏန်း မတူလျှင် ပစ္စည်းကွဲဟု ယူဆသည် */
+    const sh=Math.min(o.length,k.length),lg=Math.max(o.length,k.length);
+    const sim=1-editDist(o,k)/lg;
+    if(sim>=0.8||(sh>=4&&sh/lg>=0.5&&(o.indexOf(k)>=0||k.indexOf(o)>=0)))out.push({p:p,same:false,score:sim});
+  });
+  return out.sort((a,b)=>b.score-a.score).slice(0,5);
+}
+const dupInfo=p=>ks(p.price)+' ကျပ် · လက်ကျန် '+(p.stock||0)+(p.unit?' '+esc(p.unit):'');
+/* ရလဒ်: {id, usePrice} = ရှိပြီးသားကို ရွေး၊ {isNew:true} = အသစ်ထည့်၊ null = မလုပ်တော့ */
+function dupAsk(matches,o){
+  return new Promise(res=>{
+    const same=matches.some(m=>m.same);
+    Sheet.open({title:same?'ဤအမည် ရှိပြီးသား ဖြစ်ပါသည်':'ဆင်တူသော အမည် ရှိနေပါသည်',small:true,
+      body:matches.map((m,i)=>'<div style="border-top:1px solid var(--line);padding:10px 0"><b>'+esc(m.p.name)+'</b> <span class="chip">'+(m.same?'အမည်တူ':'ဆင်တူ')+'</span><div class="sub">'+dupInfo(m.p)+'</div>'+(o.detail?o.detail(m.p,i):'')+'<button type="button" class="btn pri block" style="margin-top:8px" data-m="'+i+'">'+o.useLabel+'</button></div>').join(''),
+      footer:'<div class="'+(same?'':'row2')+'"><button class="btn'+(same?' block':'')+'" id="dNo">အမည် ပြန်ပြင်မည်</button>'+(same?'':'<button class="btn out" id="dNew">သီးသန့် အသစ်ထည့်မည်</button>')+'</div>',
+      onMount(el,ctl){
+        el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const i=b.dataset.m,c=el.querySelector('[data-up="'+i+'"]');res({id:matches[i].p.id,usePrice:!!(c&&c.checked)});ctl.close()});
+        el.querySelector('#dNo').onclick=()=>ctl.close();
+        const n=el.querySelector('#dNew');if(n)n.onclick=()=>{res({isNew:true});ctl.close()};
+      },
+      onClose(){res(null)}});
+  });
+}
 function productSheet(id){
   const p=id?Store.get('products',id):null;
   const ctl=Sheet.open({title:p?'ကုန်ပစ္စည်း ပြင်ဆင်မည်':'ကုန်ပစ္စည်းအသစ်',
-    body:'<div class="field"><label class="lbl" for="pName">ပစ္စည်းအမည်</label><input class="inp" id="pName" value="'+esc(p?p.name:'')+'" placeholder="ဥပမာ - ဆန်ကောင်း (၁ ပြည်)"></div>'
+    body:'<div class="field"><label class="lbl" for="pName">ပစ္စည်းအမည်</label><input class="inp" id="pName" value="'+esc(p?p.name:'')+'" placeholder="ဥပမာ - ဆန်ကောင်း (၁ ပြည်)" autocomplete="off"><div id="pDup" aria-live="polite"></div></div>'
      +'<div class="field"><label class="lbl" for="pCat">အမျိုးအစား (category)</label><select class="inp" id="pCat"><option value="">— မရွေးရသေး —</option>'+prodCatList().map(c=>'<option value="'+esc(c)+'"'+(p&&(p.cat||'')===c?' selected':'')+'>'+esc(c)+'</option>').join('')+'<option value="__new">＋ အမျိုးအစားအသစ် ထည့်မည်</option></select></div><div class="field" id="pCatNewBox" hidden><input class="inp" id="pCatNew" placeholder="အမျိုးအစား အမည်အသစ် (ဥပမာ - ဂျာစီ)" aria-label="အမျိုးအစား အမည်အသစ်"></div>'
      +'<div class="two"><div class="field"><label class="lbl" for="pPrice">ရောင်းဈေး (ကျပ်)</label><input class="inp" id="pPrice" inputmode="numeric" value="'+(p?p.price:'')+'"></div>'
      +'<div class="field"><label class="lbl" for="pStock">လက်ကျန် အရေအတွက်</label><input class="inp" id="pStock" inputmode="numeric" value="'+(p?p.stock:'')+'"></div></div>'
@@ -2553,7 +2385,12 @@ function productSheet(id){
       el.querySelector('#pBcGen').onclick=()=>{const g=BC.gen();bcIn.value=g.code;bcNextP=g.next;bcPaint()};
       el.querySelector('#pBcScan').onclick=()=>scanSheet(c=>{bcIn.value=c;bcNextP=null;bcPaint();toast('Barcode ထည့်ပြီးပါပြီ');return true},false);
       el.querySelector('#pBcPrint').onclick=()=>BC.print({name:el.querySelector('#pName').value.trim()||'—',price:Math.round(num(el.querySelector('#pPrice').value)),barcode:bcIn.value.trim()},el.querySelector('#pBcN').value);
-      el.querySelector('#pSave').onclick=()=>{
+      const nameEl=el.querySelector('#pName');
+      nameEl.addEventListener('input',()=>{
+        const m=p&&dupKey(nameEl.value)===dupKey(p.name)?[]:dupMatches(nameEl.value,p&&p.id);
+        el.querySelector('#pDup').innerHTML=m.length?'<div class="sub" style="margin-top:6px;color:#B91C1C">'+(m.some(x=>x.same)?'ဤအမည် ရှိပြီးသား ဖြစ်ပါသည်':'ဆင်တူသော အမည်များ ရှိနေပါသည်')+'</div>'+m.map(x=>'<div class="sub">• <b>'+esc(x.p.name)+'</b> — '+dupInfo(x.p)+'</div>').join(''):'';
+      });
+      el.querySelector('#pSave').onclick=async()=>{
         const name=el.querySelector('#pName').value.trim();
         if(!name){toast('ပစ္စည်းအမည် ထည့်ပါ');return}
         let cat=el.querySelector('#pCat').value;
@@ -2566,11 +2403,37 @@ function productSheet(id){
         const np=Object.assign({},p||{},{id:p?p.id:uid('p'),name:name,barcode:bcv,price:Math.max(0,Math.round(num(el.querySelector('#pPrice').value))),
           stock:Math.max(0,Math.floor(num(el.querySelector('#pStock').value))),unit:el.querySelector('#pUnit').value.trim(),
           low:Math.max(0,Math.floor(num(el.querySelector('#pLow').value))),tiers:tiers,cost:(()=>{const ce=el.querySelector('#pCost');if(!ce)return p&&p.cost!=null?p.cost:null;const cv=ce.value.trim();return cv===''?null:Math.max(0,Math.round(num(cv)))})(),sku:el.querySelector('#pSku').value.trim(),cat:cat,createdAt:p?p.createdAt:Date.now()});
-        Store.put('products',np);
+        let out=np,msg='ကုန်ပစ္စည်း သိမ်းပြီးပါပြီ';
+        const found=p&&dupKey(name)===dupKey(p.name)?[]:dupMatches(name,p&&p.id);
+        if(found.length&&p){
+          if(found.some(x=>x.same)){toast('"'+name+'" အမည်ဖြင့် ပစ္စည်း ရှိပြီးသား ဖြစ်ပါသည်',true);return}
+          if(!await confirmBox('ဆင်တူသော အမည် ရှိနေပါသည်',found.map(x=>x.p.name).join('၊ ')+' ရှိနေပါသည်။ ဤအမည်ဖြင့် ဆက်သိမ်းမလား။','ဆက်သိမ်းမည်'))return;
+        }else if(found.length){
+          const ans=await dupAsk(found,{useLabel:'ဒီထဲ ပေါင်းထည့်မည်',detail:(q,i)=>{
+            const diff=[];
+            if(np.price>0&&np.price!==q.price)diff.push('ရောင်းဈေး '+ks(q.price)+' → '+ks(np.price));
+            if(canCost()&&np.cost!=null&&np.cost!==q.cost)diff.push('ဝယ်ဈေး '+(q.cost==null?'—':ks(q.cost))+' → '+ks(np.cost));
+            if(np.tiers.length&&JSON.stringify(np.tiers)!==JSON.stringify(q.tiers||[]))diff.push('လက်ကားဈေး အသစ်');
+            return '<div class="sub">လက်ကျန် '+(q.stock||0)+' + '+np.stock+' = <b>'+((q.stock||0)+np.stock)+'</b></div>'
+              +(np.unit&&q.unit&&np.unit!==q.unit?'<div class="sub" style="color:#B91C1C">သတိ - ယူနစ် မတူပါ ('+esc(q.unit)+' / '+esc(np.unit)+')</div>':'')
+              +(diff.length?'<label class="sub" style="display:block;margin-top:4px"><input type="checkbox" data-up="'+i+'"> ဈေးအသစ်ကို သုံးမည် ('+diff.join('၊ ')+')</label>':'');
+          }});
+          if(!ans)return;
+          if(!ans.isNew){
+            const q=Store.get('products',ans.id);if(!q)return;
+            out=Object.assign({},q,{stock:(q.stock||0)+np.stock,unit:q.unit||np.unit,sku:q.sku||np.sku,cat:q.cat||np.cat,barcode:q.barcode||np.barcode,
+              tiers:(q.tiers||[]).length&&!(ans.usePrice&&np.tiers.length)?q.tiers:np.tiers,
+              price:ans.usePrice&&np.price>0?np.price:q.price||np.price,
+              cost:np.cost!=null&&(ans.usePrice||q.cost==null)?np.cost:(q.cost==null?null:q.cost)});
+            msg='"'+q.name+'" ထဲသို့ ပေါင်းထည့်ပြီးပါပြီ';
+          }
+        }
+        if(ctl.closed)return;
+        Store.put('products',out);
         if(bcGenNext!=null&&bcv){const S1=Store.d.settings;if((S1.bcNext||1)<bcGenNext)Store.putSettings(Object.assign({},S1,{bcNext:bcGenNext}))}
         if(cat)addProdCat(cat);
         if(np.unit){const cu=Store.d.settings.units||[];if(cu.indexOf(np.unit)<0)Store.putSettings(Object.assign({},Store.d.settings,{units:cu.concat([np.unit])}))}
-        ctl.close();toast('ကုန်ပစ္စည်း သိမ်းပြီးပါပြီ');
+        ctl.close();toast(msg,false);
       };
       const d=el.querySelector('#pDel');
       if(d)d.onclick=async()=>{if(await confirmBox('ကုန်ပစ္စည်း ဖျက်မည်','"'+p.name+'" ကို ဖျက်မည်လား။ ယခင်ဘောက်ချာများတွင် အမည် ကျန်ရှိနေပါမည်။','ဖျက်မည်')){Cart.remove(p.id);Store.del('products',p.id);ctl.close();toast('ဖျက်ပြီးပါပြီ')}};
@@ -3217,10 +3080,23 @@ function customItemSheet(){
   const ctl=Sheet.open({title:'ပစ္စည်းအသစ် ထည့်မည်',
    body:'<div class="field"><label class="lbl" for="iN">ပစ္စည်းအမည် / အလုပ်အမျိုးအစား</label><input class="inp" id="iN" placeholder="ဥပမာ - DTF A3 ပုံနှိပ်"></div><div class="two"><div class="field"><label class="lbl" for="iP">ဈေးနှုန်း (ကျပ်)</label><input class="inp" id="iP" inputmode="numeric"></div><div class="field"><label class="lbl" for="iQ">အရေအတွက်</label><input class="inp" id="iQ" inputmode="numeric" value="1"></div></div><div class="field"><label class="lbl" for="iU">ယူနစ် (ရှိလျှင်)</label><input class="inp" id="iU"></div><div class="field"><label class="lbl"><input type="checkbox" id="iS"> ကုန်ပစ္စည်းစာရင်းထဲလည်း သိမ်းမည်</label></div>',
    footer:'<button class="btn pri block" id="iGo">ဇယားထဲ ထည့်မည်</button>',
-   onMount(el){el.querySelector('#iGo').onclick=()=>{
+   onMount(el){el.querySelector('#iGo').onclick=async()=>{
      const g=x=>el.querySelector(x),n=g('#iN').value.trim(),pr=Math.max(0,Math.round(num(g('#iP').value))),q=Math.max(1,Math.floor(num(g('#iQ').value)||1)),u=g('#iU').value.trim();
      if(!n){toast('ပစ္စည်းအမည် ထည့်ပါ');return}
-     if(g('#iS').checked){const id=uid('p');Store.put('products',{id:id,name:n,price:pr,stock:9999,unit:u,low:0,sku:'',createdAt:Date.now()});Cart.items.push({pid:id,qty:q})}
+     if(g('#iS').checked){
+       const found=dupMatches(n);
+       if(found.length){
+         const ans=await dupAsk(found,{useLabel:'ရှိပြီးသားကို ဇယားထဲ ထည့်မည်'});
+         if(!ans||ctl.closed)return;
+         if(!ans.isNew){
+           const x=Store.get('products',ans.id);if(!x)return;
+           const it=Cart.items.find(i=>i.pid===x.id),tot=(it?it.qty:0)+q;
+           if(tot>(x.stock||0)){toast('လက်ကျန် မလုံလောက်ပါ ('+x.name+' — '+(x.stock||0)+' ခုသာ ကျန်သည်)');return}
+           if(it)it.qty=tot;else Cart.items.push({pid:x.id,qty:q,seller:Cart.lastSeller||''});
+           ctl.close();App.paint(false);toast('ဇယားထဲ ထည့်ပြီးပါပြီ');return;
+         }
+       }
+       const id=uid('p');Store.put('products',{id:id,name:n,price:pr,stock:9999,unit:u,low:0,sku:'',createdAt:Date.now()});Cart.items.push({pid:id,qty:q})}
      else Cart.items.push({pid:uid('cu'),qty:q,custom:{name:n,price:pr,unit:u}});
      ctl.close();App.paint(false);toast('ဇယားထဲ ထည့်ပြီးပါပြီ');
    }}});
@@ -3415,22 +3291,9 @@ function colorSheet(){
       g('tcReset').onclick=()=>{LL.put(T.K,'');T.apply();load();toast('ပုံမှန်အရောင် ပြန်ထားပြီးပါပြီ')};
     }});
 }
-function subHtml(s){
-  if(!s)return '<p class="sub">သက်တမ်း အချက်အလက် ရယူနေသည်... (အင်တာနက် လိုပါသည်)</p>';
-  const exp=s.expires_at?new Date(s.expires_at):null,d=exp?Math.ceil((exp-Date.now())/86400000):null;
-  const lab={trial:'Trial',active:'Active',pending:'စောင့်ဆိုင်း',suspended:'ပိတ်သိမ်း',rejected:'ပယ်ချ'}[s.status]||s.status;
-  const dead=s.status==='suspended'||(d!==null&&d<0),soon=!dead&&d!==null&&d<=5;
-  const col=dead?'var(--red)':soon?'#B45309':'var(--grn)';
-  const pct=d===null?100:Math.max(4,Math.min(100,d/30*100));
-  const ds=exp?exp.getDate()+'/'+(exp.getMonth()+1)+'/'+exp.getFullYear():'';
-  const big=dead?(s.status==='suspended'?'ပိတ်သိမ်းထားသည်':'သက်တမ်းကုန်ပြီ'):d===null?'မသတ်မှတ်':d+' ရက်';
-  return '<div class="tile" style="padding:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="eb">သက်တမ်း လက်ကျန်</div><span style="font-size:12px;font-weight:700;color:'+col+'">'+esc(lab)+'</span></div>'
-   +'<div style="font-size:28px;font-weight:800;color:'+col+';margin-top:2px">'+big+'</div>'
-   +(exp?'<div class="subbar"><i style="width:'+(dead?0:pct)+'%;background:'+col+'"></i></div><div class="sub">ကုန်ဆုံးမည့်ရက် - <b>'+ds+'</b></div>':'')
-   +((dead||soon)?'<div class="sub" style="margin-top:8px;color:'+col+'">သက်တမ်းတိုးရန် <a href="tel:'+Sb.CONTACT+'" style="font-weight:800;color:inherit">'+Sb.CONTACT+'</a> (Telegram/phone) ကို ဆက်သွယ်ပါ</div>':'')+'</div>';
-}
 function settingsSheet(){
   const S=Store.d.settings,LP=labelPrefs();
+  const hasDemo=['products','customers','vouchers'].some(c=>Store.list(c).some(x=>x.demo));
   const ctl=Sheet.open({title:'ဆက်တင်များ',
     body:'<div id="sMenu"></div><div class="spage" data-pg="shop" hidden><div class="field"><label class="lbl" for="sName">ဆိုင်အမည်</label><input class="inp" id="sName" value="'+esc(S.shopName)+'"></div>'
      +'<div class="two"><div class="field"><label class="lbl" for="sPhone">ဆိုင်ဖုန်း</label><input class="inp" id="sPhone" inputmode="tel" value="'+esc(S.phone)+'"></div><div class="field"><label class="lbl" for="sAddr">လိပ်စာ</label><input class="inp" id="sAddr" value="'+esc(S.address)+'"></div></div>'
@@ -3447,7 +3310,6 @@ function settingsSheet(){
      +'</div><div class="spage" data-pg="account" hidden>'
      +'<div class="sec-t">အရောင်</div><div class="rowf" style="margin-bottom:6px"><button type="button" class="btn s" id="sColor">'+ico('sliders')+'Tab / စာသား အရောင် ချိန်းမည်</button></div>'
       +'<div class="sec-t">အကောင့်</div><div class="rowf"><button type="button" class="btn s" id="sAcc">'+ico('users')+'အကောင့်များ စီမံမည်'+(pendingList().length?' ('+pendingList().length+' ခွင့်ပြုရန်)':'')+'</button><button type="button" class="btn s out" id="sOut">'+ico('logout')+'ထွက်မည်</button></div>'
-     +(Store.mode==='cloud'?'<div class="sec-t">အကောင့် သက်တမ်း</div><div id="subBox">'+subHtml(Store.getSub())+'</div>':'')
      +(Auth.owner()?'<div class="sec-t">ခွင့်ပြုချက်</div><label class="swrow" style="border-top:0;padding:6px 0"><span class="swl">'+ico('eye')+'<span>Cashier ကို ဝယ်ဈေး ကြည့်ခွင့်ပေးမည်</span></span><input type="checkbox" class="sw" id="sCashCost"'+(S.cashierCost===false?'':' checked')+'></label><p class="sub" style="margin:0 0 8px">ပိတ်ထားလျှင် Cashier ဘက်တွင် ဝယ်ဈေး မပေါ်ပါ၊ ပစ္စည်းအဝင်လည်း မှတ်၍ မရပါ။</p>':'')
      +'</div><div class="spage" data-pg="money" hidden>'
      +'<div class="sec-t">ငွေပေးချေမှု နည်းလမ်းများ</div><div class="mpick" id="sMs"></div><div class="rowf" style="margin:8px 0 4px;flex-wrap:nowrap"><input class="inp" id="sMNew" placeholder="နည်းလမ်းအသစ် ထည့်ရန် (ဥပမာ - AYA Pay)" aria-label="နည်းလမ်းအသစ်" style="flex:1;min-width:0"><button type="button" class="btn s" id="sMAdd">'+ico('plus')+'ထည့်မည်</button></div>'
@@ -3468,6 +3330,7 @@ function settingsSheet(){
      +(Auth.owner()?'<div class="sec-t">စာရင်းပိတ်ပြီး Telegram သို့ ပို့ရန်</div><label class="swrow" style="border-top:0;padding:6px 0"><span class="swl">'+ico('send')+'<span>စာရင်းပိတ်တိုင်း Share ဖွင့်မည် (Bot မလို)</span></span><input type="checkbox" class="sw" id="tgShare"'+(S.tgShare===false?'':' checked')+'></label><p class="sub" style="margin:0 0 8px">စာရင်းပိတ်လိုက်တာနဲ့ Share ပြတင်းပေါက် ပေါ်မည် — Telegram ကိုရွေးပြီး ကိုယ့် Chat ကို နှိပ်ရုံပါ (တစ်ခါ ရွေးပြီးရင် နောက်တစ်ခါ Chat က အပေါ်ဆုံးမှာ ပေါ်တတ်သည်)။</p><details style="margin-bottom:10px"><summary class="sub">အလိုအလျောက် ပို့ရန် (Bot သုံးမည်ဆိုလျှင်)</summary><p class="sub" style="margin:6px 0">Bot ချိတ်ထားလျှင် Share မဖွင့်တော့ဘဲ Telegram သို့ တန်းပို့မည်။ (1) @BotFather ဖြင့် Bot ဆောက်ပြီး Token ထည့်ပါ (2) Bot ကို "hi" ပို့ပါ (3) "Chat ID ရှာမည်" နှိပ်ပါ။</p><div class="field"><label class="lbl" for="tgTok">Bot Token</label><input class="inp" id="tgTok" autocomplete="off" value="'+esc(S.tgToken||'')+'"></div><div class="field"><label class="lbl" for="tgChat">Chat ID</label><input class="inp" id="tgChat" inputmode="numeric" autocomplete="off" value="'+esc(S.tgChat||'')+'"></div><div class="rowf"><button class="btn s" id="tgFind" type="button">'+ico('search')+'Chat ID ရှာမည်</button><button class="btn s" id="tgTest" type="button">'+ico('send')+'စမ်းပို့မည်</button></div></details>':'')
      +'<div class="rowf" style="margin-bottom:4px"><button class="btn s" id="sAutoRest">'+ico('refresh')+'Auto backup မှ ပြန်ယူမည်</button></div><p class="sub" style="margin:0 0 10px">ဒေတာ ပြောင်းတိုင်း ဤစက်ထဲ (Documents/ShopPOS) တွင် အလိုအလျောက် သိမ်းထားသည်။</p>'
      +'<div class="rowf" style="margin-bottom:12px"><button class="btn s" data-ex="vouchers">'+ico('file')+'ဘောက်ချာ CSV</button><button class="btn s" data-ex="products">'+ico('file')+'ပစ္စည်း CSV</button><button class="btn s" data-ex="customers">'+ico('file')+'ဖောက်သည် CSV</button><button class="btn s" data-ex="expenses">'+ico('file')+'ကုန်ကျစရိတ် CSV</button></div>'
+     +'<div class="rowf"><button class="btn s" id="sDemo">'+ico('box')+'နမူနာဒေတာ ထည့်မည်</button>'+(hasDemo?'<button class="btn s out" id="sDemoClr">'+ico('trash')+'နမူနာဒေတာ ဖျက်မည်</button>':'')+'</div>'
      +'</div><div class="spage" data-pg="print" hidden>'
      +'<div class="sec-t">Print / Printer</div>'
      +'<div class="field"><label class="lbl">ပုံမှန် ပရင့်ထုတ်မည့် စက်</label><div class="seg" id="sPm"><button type="button" data-v="a4">A4 စာရွက်</button><button type="button" data-v="th">Thermal စက်</button></div></div>'
@@ -3490,7 +3353,7 @@ function settingsSheet(){
         ['sales','cart','ရောင်းချမှု','ရောင်းသူများ၊ အော်ဒါ အခြေအနေ၊ လော်ရယ်တီအမှတ်'],
         ...(Auth.owner()?[['barcode','scan','Barcode · Scan','စကင်ဖတ်ခြင်း၊ Auto generate၊ Barcode Label']]:[]),
         ['print','print','Print / Printer / Label','Printer၊ Auto ပရင့်၊ Label အရွယ်/Footer'],
-        ['data','cloud','ဒေတာ · Backup · Telegram','Backup၊ Excel/CSV၊ Telegram'],
+        ['data','cloud','ဒေတာ · Backup · Telegram','Backup၊ Excel/CSV၊ Telegram၊ နမူနာဒေတာ'],
         ['about','star','About','စည်းမျဉ်းစည်းကမ်းများ']
       ];
       const pages=$$('.spage',el),menu=q('#sMenu'),saveB=q('#sSave'),scr=el.querySelector('.sheet-b')||el;
@@ -3523,7 +3386,6 @@ function settingsSheet(){
       q('#sLblLogo').onchange=e=>LL.put(LL.KL,e.target.checked?'1':'0');
       q('#sLsz').onclick=e=>{const b=e.target.closest('button');if(b){lsz=b.dataset.v;drawL();Store.setLocalLogo(null,lsz)}};
       drawL();
-      if(q('#subBox'))Store.refreshSub().then(()=>{const b=q('#subBox');if(b)b.innerHTML=subHtml(Store.getSub())});
       q('#sPrev').onclick=()=>previewSheet(Object.assign({},Store.d.settings,{shopName:q('#sName').value.trim()||DEFAULTS.shopName,phone:q('#sPhone').value.trim(),address:q('#sAddr').value.trim(),footer:q('#sFoot').value.trim(),headerNote:q('#sHn').value.trim(),vTitle:q('#sVt').value.trim()||'ဘောက်ချာ',signBox:q('#sSign').checked,logo:logo,logoSize:lsz}));
       if(q('#sbSync'))q('#sbSync').onclick=async()=>{toast('ချိန်ညှိနေသည်...');await Store.sync();toast(Store.syncErr||(Store.online?'ချိန်ညှိပြီးပါပြီ':'အင်တာနက် မရှိသေးပါ — ရသည်နှင့် အလိုအလျောက် ချိန်ညှိပါမည်'))};
       if(q('#sbLink'))q('#sbLink').onclick=async()=>{const c=Sb.cfg();if(!c||!c.url)return;const l=(NATIVE()?'https://localhost/':location.href.split('#')[0])+'#sb='+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({url:c.url,key:c.key})))));try{await navigator.clipboard.writeText(l);toast('လင့်ခ် ကူးပြီးပါပြီ — ငွေကိုင်ဖုန်းများတွင် ဖွင့်ပါ')}catch(x){prompt('ဤလင့်ခ်ကို ကူးပါ',l)}};
@@ -3567,6 +3429,8 @@ function settingsSheet(){
       if(q('#tgTest'))q('#tgTest').onclick=async()=>{const t=q('#tgTok').value.trim(),c=q('#tgChat').value.trim();if(!t||!c){toast('Token နှင့် Chat ID ထည့်ပါ');return}try{const f=new FormData();f.append('chat_id',c);f.append('text','✅ POS မှ စမ်းသပ်ပို့ခြင်း အောင်မြင်ပါသည်');await TG.call(t,'sendMessage',f);toast('Telegram သို့ ပို့ပြီးပါပြီ')}catch(e){toast('ပို့၍ မရပါ — '+(e.message||e))}};
       q('#sAutoRest').onclick=()=>{ctl.close();AB.restoreAuto()};
       q('#sRestF').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)restoreBackup(f)};
+      q('#sDemo').onclick=()=>{loadDemo();ctl.close()};
+      const dc=q('#sDemoClr');if(dc)dc.onclick=async()=>{if(await confirmBox('နမူနာဒေတာ ဖျက်မည်','နမူနာအဖြစ် ထည့်ထားသော ကုန်ပစ္စည်း၊ ဖောက်သည်၊ ဘောက်ချာများကို ဖျက်မည်။ သင်ကိုယ်တိုင် ထည့်ထားသော ဒေတာကို မထိခိုက်ပါ။','ဖျက်မည်')){clearDemo();ctl.close()}};
     }});
 }
 
@@ -3764,6 +3628,34 @@ async function saveVoucherImage(v){
   }catch(e){if(e&&e.code==='declined')return;toast('ပုံသိမ်း၍ မရပါ')}
 }
 
+/* ================= Demo data ================= */
+function loadDemo(){
+  const t=today(),S=Store.d.settings;
+  const P=[['ဆန်ကောင်း (၁ ပြည်)',2800,120,'ပြည'],['ဆီစားသုံး (၁ လီတာ)',4200,40,'ပုလင်း'],['ကော်ဖီမစ် 3-in-1',1500,60,'ထုပ်'],['ရေသန့်ဘူး (၁ လီတာ)',600,150,'ဘူး'],['ဆပ်ပြာခဲ',1200,8,'ခဲ'],['ငါးငံပြာရည်',1800,35,'ပုလင်း'],['ဆား (၁ ထုပ်)',500,3,'ထုပ်'],['နို့ဆီဗူး',2300,48,'ဗူး']];
+  const prods=P.map((p,i)=>({id:'demo-p'+(i+1),name:p[0],price:p[1],cost:i===P.length-1?null:Math.round(p[1]*0.75/50)*50,stock:p[2],unit:p[3],low:5,sku:'P'+pad(i+1,3),createdAt:Date.now()-i,demo:true}));
+  const C=[['ဦးအောင်ကို','09 400 000 101',40],['ဒေါ်မြင့်မြင့်','09 400 000 102',10],['ကိုဇော်ဝင်း','09 400 000 103',0],['မခင်ခင်လွင်','09 400 000 104',25]];
+  const custs=C.map((c,i)=>({id:'demo-c'+(i+1),name:c[0],phone:c[1],points:c[2],createdAt:Date.now()-i,demo:true}));
+  const spec=[[0,-1,[[0,2],[3,6]],'full'],[0,0,[[1,1],[7,4],[2,3]],'full'],[0,2,[[5,2],[4,3]],0],[1,1,[[0,5],[1,2]],'full'],[1,3,[[2,6],[6,4],[3,12]],5000],[2,0,[[7,10],[5,3]],0],[3,2,[[0,10]],'full'],[4,1,[[1,3],[3,6]],'full'],[6,3,[[4,5],[2,2]],'full'],[9,0,[[0,8],[1,2]],'full']];
+  const vs=[];
+  spec.slice().reverse().forEach((s,k)=>{
+    const date=addDays(t,-s[0]),at=parseD(date).getTime()+(9+k%8)*3600000;
+    const items=s[2].map(x=>{const p=prods[x[0]];return {pid:p.id,name:p.name,unit:p.unit,price:p.price,qty:x[1]}});
+    const total=items.reduce((a,i)=>a+i.price*i.qty,0),paid=s[3]==='full'?total:s[3],cust=s[1]>=0?custs[s[1]]:null;
+    const earned=cust&&S.earnPer>0?Math.floor(paid/S.earnPer):0;
+    if(cust)cust.points+=earned;
+    vs.push({id:'demo-v'+(k+1),no:date.replace(/-/g,'').slice(2)+'-'+pad(vs.filter(v=>v.date===date).length+1,3),date:date,createdAt:at,customerId:cust?cust.id:null,customerName:cust?cust.name:'',items:items,subtotal:total,discount:0,pointsUsed:0,pointsValue:0,total:total,paid:paid,payments:paid>0?[{at:at,amount:paid,method:['ငွေသား','KPay','Wave Pay'][k%3]}]:[],pointsEarned:earned,demo:true});
+  });
+  const SL=(S.sellers&&S.sellers.length)?S.sellers:['မောင်မောင်','မမ'];
+  if(!(S.sellers&&S.sellers.length))Store.putSettings(Object.assign({},S,{sellers:SL}));
+  vs.forEach((v,k)=>v.items.forEach((i,j)=>{i.seller=SL[(k+j)%SL.length]}));
+  prods.forEach(p=>Store.put('products',p));custs.forEach(c=>Store.put('customers',c));vs.forEach(v=>Store.put('vouchers',v));
+  toast('နမူနာဒေတာ ထည့်ပြီးပါပြီ');
+}
+function clearDemo(){
+  ['products','customers','vouchers'].forEach(c=>Store.list(c).filter(x=>x.demo).forEach(x=>Store.del(c,x.id)));
+  Cart.items=Cart.items.filter(i=>Store.get('products',i.pid));if(Cart.customerId&&!Store.get('customers',Cart.customerId))Cart.customerId=null;
+  toast('နမူနာဒေတာ ဖျက်ပြီးပါပြီ');
+}
 
 /* ================= Views ================= */
 const TABS=[
@@ -3776,14 +3668,14 @@ const TABS=[
  {id:'stock',label:'ကုန်ပစ္စည်း',title:'ကုန်ပစ္စည်း လက်ကျန်',icon:'box'},
  {id:'reports',label:'Dashboard',title:'Dashboard',icon:'chart'}
 ];
-const F={dView:'v',vFrom:'',vTo:'',vMethod:'',vBy:'',vCust:'',vN:100,eRange:'month',eDate:'',eFrom:'',eTo:'',eCat:'',eBy:'',vStatus:'all',vOrder:'',vRange:'month',vQuery:'',cQuery:'',cSort:'spent',pQuery:'',pLow:'all',pCat:'',posCat:'',posQuery:'',rRange:'day',rDate:'',rFrom:'',rTo:'',sRange:'month',sDate:'',sFrom:'',sTo:''};
+const F={dView:'v',vFrom:'',vTo:'',vMethod:'',vBy:'',vCust:'',vN:100,eRange:'month',eDate:'',eFrom:'',eTo:'',eCat:'',eBy:'',vStatus:'all',vOrder:'',vRange:'month',vQuery:'',cQuery:'',cSort:'spent',pQuery:'',pLow:'all',posQuery:'',rRange:'day',rDate:'',rFrom:'',rTo:'',sRange:'month',sDate:'',sFrom:'',sTo:''};
 
 function viewHome(part){
   const t=today(),sales=Sel.salesOn(t),coll=Sel.collectedOn(t),out=Sel.outstanding(),carried=Sel.carried(t),cnt=Sel.countOn(t),dc=Sel.debtCollectedOn(t);
   const empty=!Store.list('products').length&&!Store.list('vouchers').length&&!Store.list('customers').length;
   const dd=parseD(t),unpaid=Sel.unpaid().slice(0,5),low=Sel.lowStock().slice(0,5);
   let h='',h2='';
-  if(empty)h+='<section class="card"><div class="card-h"><h3>စတင်အသုံးပြုရန်</h3></div><p class="mut" style="margin-bottom:12px">ကုန်ပစ္စည်းနှင့် ဖောက်သည်များ ထည့်သွင်းပြီး ရောင်းချမှုကို စတင်နိုင်ပါပြီ။</p><div class="rowf"><button class="btn pri" data-act="new-product">'+ico('plus')+'ကုန်ပစ္စည်း ထည့်မည်</button></div></section>';
+  if(empty)h+='<section class="card"><div class="card-h"><h3>စတင်အသုံးပြုရန်</h3></div><p class="mut" style="margin-bottom:12px">ကုန်ပစ္စည်းနှင့် ဖောက်သည်များ ထည့်သွင်းပြီး ရောင်းချမှုကို စတင်နိုင်ပါပြီ။ အရင်စမ်းကြည့်လိုလျှင် နမူနာဒေတာ ထည့်နိုင်ပါသည်။</p><div class="rowf"><button class="btn pri" data-act="demo-load">နမူနာဒေတာဖြင့် စမ်းကြည့်မည်</button><button class="btn" data-act="new-product">'+ico('plus')+'ကုန်ပစ္စည်း ထည့်မည်</button></div></section>';
   h2+='<section class="card"><div class="card-h"><h3>ငွေမလွှဲရသေးသော ဘောက်ချာများ</h3><button class="btn s" data-act="goto" data-tab="vouchers" data-vstatus="unpaid">အားလုံးကြည့်မည်</button></div>'
     +(unpaid.length?'<div class="list">'+unpaid.map(v=>'<button class="li" data-act="open-voucher" data-id="'+v.id+'"><div class="mid"><div class="nm">'+esc(Sel.cname(v))+'</div><div class="sub">#'+esc(v.no)+' · '+fmtD(v.date)+'</div>'+carriedTag(v)+'</div><div class="end"><b>'+ks(Sel.rem(v))+'</b><div class="sub">ကျပ်</div></div></button>').join('')+'</div>':emptyBox('check','ငွေမလွှဲရသေးသော ဘောက်ချာ မရှိပါ'))+'</section>';
   h2+='<section class="card"><div class="card-h"><h3>လက်ကျန်နည်းသော ပစ္စည်းများ</h3><button class="btn s" data-act="goto" data-tab="stock">ကုန်ပစ္စည်း</button></div>'
@@ -4028,10 +3920,7 @@ const Auth={me:null,plat:null,
     return Object.assign({},old||{},{id:id,name:name,phone:phone,username:'phone-'+d.slice(-4),role:'accountant',device:true,active:true,pending:old?old.pending===true:true,createdAt:(old&&old.createdAt)||Date.now()});
   },
   start(a){this.me=a;try{localStorage.setItem(SK,a.id)}catch(e){}},
-  out(){this.me=null;try{localStorage.removeItem(SK)}catch(e){}
-    /* logout -> back to the first screen (Owner / Cashier, then apply / login) */
-    try{Sb.save({url:Sb.URL,key:Sb.KEY,email:''});sessionStorage.removeItem('shoppos.preRole')}catch(e){}
-    location.reload()},
+  out(){this.me=null;try{localStorage.removeItem(SK)}catch(e){}location.reload()},
   restore(){let id=null;try{id=localStorage.getItem(SK)}catch(e){}const a=id&&Store.get('accounts',id);if(a&&a.active!==false){this.me=a;return true}return false},
   owner(){return !!this.me&&this.me.role==='owner'}};
 const rndCode=()=>Math.random().toString(36).slice(2,8).toUpperCase();
@@ -4077,11 +3966,11 @@ function authScreen(saved){
   const draw=()=>{
     if(!role){chooser();return}
     const S=Store.d.settings,up=tab==='up',rec=tab==='rec',own1=first&&asOwner(),noAcc=first&&!asOwner();
-    el.innerHTML='<div class="auth">'+(S.logo?'<img class="lg" alt="" src="'+esc(S.logo)+'">':'')+'<h2>'+esc(S.shopName)+'</h2><p style="text-align:center;margin:6px 0"><span class="rolechip">'+(asOwner()?'ဆိုင်ပိုင်ရှင် (Owner)':'ငွေကိုင် (Cashier)')+'</span></p><p class="mut" style="text-align:center;margin-bottom:14px">'+(own1?'ပထမဆုံးအကြိမ် — ဆိုင်ပိုင်ရှင် (Admin) အမည်၊ ဖုန်းနံပါတ်၊ စကားဝှက် ထည့်ပါ':rec?'ဆိုင်ပိုင်ရှင် စကားဝှက် ပြန်သတ်မှတ်ရန်':noAcc?'':up?'အကောင့်အသစ်ဖွင့်ပါ — ဆိုင်ပိုင်ရှင်ထံမှ ရသော Pair code လိုအပ်ပါသည်':'ဖုန်းနံပါတ်နှင့် စကားဝှက်ဖြင့် ဝင်ပါ')+'</p>'
+    el.innerHTML='<div class="auth">'+(S.logo?'<img class="lg" alt="" src="'+esc(S.logo)+'">':'')+'<h2>'+esc(S.shopName)+'</h2><p style="text-align:center;margin:6px 0"><span class="rolechip">'+(asOwner()?'ဆိုင်ပိုင်ရှင် (Owner)':'ငွေကိုင် (Cashier)')+'</span></p><p class="mut" style="text-align:center;margin-bottom:14px">'+(own1?'ပထမဆုံးအကြိမ် — ဆိုင်ပိုင်ရှင် (Admin) အမည်၊ ဖုန်းနံပါတ်၊ စကားဝှက် ထည့်ပါ':rec?'ဆိုင်ပိုင်ရှင် စကားဝှက် ပြန်သတ်မှတ်ရန်':noAcc?'':up?'အကောင့်အသစ်ဖွင့်ပါ — ဆိုင်ပိုင်ရှင် ခွင့်ပြုပြီးမှ ဝင်နိုင်ပါမည်':'ဖုန်းနံပါတ်နှင့် စကားဝှက်ဖြင့် ဝင်ပါ')+'</p>'
      +(Store.mode==='local'?'<p class="w sm" style="text-align:center;margin-bottom:10px">အွန်လိုင်း မချိတ်ဆက်ထားပါ — ဤစက်တွင်သာ သိမ်းပါမည်</p>':'')
      +(noAcc?'<p class="w sm" style="text-align:center;margin:10px 0">ဆိုင်ပိုင်ရှင်က အကောင့် မဖွင့်ရသေးပါ — ဆိုင်ပိုင်ရှင် (Owner) အရင် အကောင့်ဖွင့်ပြီးမှ ငွေကိုင် အကောင့်ဖွင့်နိုင်ပါမည်</p>':'')
      +(asOwner()||first||rec?'':'<div class="seg" style="margin-bottom:14px"><button type="button" id="tIn" aria-pressed="'+!up+'">ဝင်ရောက်မည်</button><button type="button" id="tUp" aria-pressed="'+up+'">အကောင့်အသစ်ဖွင့်မည်</button></div>')
-     +(noAcc?'':(up?f('aN','အမည်'):'')+f('aU','ဖုန်းနံပါတ်','tel')+f('aP',rec?'စကားဝှက်အသစ်':'စကားဝှက်','password')+(up?f('aP2','စကားဝှက် ထပ်ရိုက်ပါ','password')+(own1?'':f('aC','Pair code (ဆိုင်ပိုင်ရှင်ထံမှ ယူပါ)')):''))
+     +(noAcc?'':(up?f('aN','အမည်'):'')+f('aU','ဖုန်းနံပါတ်','tel')+f('aP',rec?'စကားဝှက်အသစ်':'စကားဝှက်','password')+(up?f('aP2','စကားဝှက် ထပ်ရိုက်ပါ','password')+(own1?'':f('aC','ဖိတ်ကြားကုဒ် (ဆိုင်ပိုင်ရှင်ထံမှ ယူပါ)')):''))
      +(noAcc?'<p class="w sm" id="aErr" hidden></p>':'<p class="w sm" id="aErr" style="min-height:22px"></p><button class="btn pri block" id="aGo">'+(rec?'စကားဝှက် ပြောင်းမည်':up?(own1?'ဆိုင်ပိုင်ရှင် အကောင့် ဖွင့်မည်':'အကောင့် ဖွင့်မည်'):'ဝင်ရောက်မည်')+'</button>')+''+'<button type="button" class="btn block" id="aBack" style="margin-top:10px">← ပြန်ရွေးမည်</button>'
      +(!first&&!up&&!rec&&asOwner()&&canRec?'<p style="text-align:center;margin-top:14px"><a href="#" id="aRec" style="color:var(--act);font-weight:600">စကားဝှက် မေ့နေပါသလား</a></p>':'')+'</div>';
     const q=s=>el.querySelector(s),v=id=>{const x=q('#'+id);return x?x.value:''},err=m=>{q('#aErr').textContent=m};
@@ -4111,22 +4000,14 @@ function authScreen(saved){
           if(!nm){err('အမည် ထည့်ပါ');return}
           if(p!==v('aP2')){err('စကားဝှက် နှစ်ခု မတူပါ');return}
           if(Auth.find(u)){err('ဤဖုန်းနံပါတ်ဖြင့် အကောင့် ရှိပြီးသားပါ');return}
-          const pcs=S0().pairCodes||[],pc=pcs.find(x=>x.code===v('aC').trim().toUpperCase()&&x.exp>Date.now());
-          if(!own1&&!pc){err('Pair code မမှန်ပါ သို့မဟုတ် သက်တမ်းကုန်သွားပါပြီ');return}
+          if(!own1&&v('aC').trim().toUpperCase()!==String(S0().inviteCode||'').toUpperCase()){err('ဖိတ်ကြားကုဒ် မမှန်ပါ');return}
           const a=await Auth.make(nm,u,p,own1?'owner':'accountant');
-          if(!own1){a.pending=false;a.pairedAt=Date.now()}
-          if(!own1&&pc)Store.putSettings(Object.assign({},Store.d.settings,{pairCodes:pcs.filter(x=>x.code!==pc.code)}));
+          if(!own1)a.pending=true;
+          if(own1)Store.putSettings(Object.assign({},Store.d.settings,{inviteCode:rndCode()}));
           await Store.put('accounts',a);Auth.start(a);if(a.pending)waitScreen(a);else enter();
         }else{
-          let a=Auth.find(u);
-          if(!a||a.active===false){err('ဖုန်းနံပါတ် သို့မဟုတ် စကားဝှက် မှားနေပါသည်');return}
-          if(await Auth.hash(p,a.salt)!==a.hash){
-            /* Superadmin reset only changes the Supabase Auth password; if Supabase accepts this password, refresh the local hash */
-            let ok=false;
-            if(Store.mode==='cloud'){try{ok=await Sb.verifyPw(u,p)}catch(x){}}
-            if(!ok){err('ဖုန်းနံပါတ် သို့မဟုတ် စကားဝှက် မှားနေပါသည်');return}
-            const s2=uid('s');a=Object.assign({},a,{salt:s2,hash:await Auth.hash(p,s2)});await Store.put('accounts',a);
-          }
+          const a=Auth.find(u);
+          if(!a||a.active===false||await Auth.hash(p,a.salt)!==a.hash){err('ဖုန်းနံပါတ် သို့မဟုတ် စကားဝှက် မှားနေပါသည်');return}
           if((a.role==='owner')!==asOwner()){err(asOwner()?'ဤအကောင့်သည် ဆိုင်ပိုင်ရှင် မဟုတ်ပါ — ငွေကိုင်အဖြစ် ပြန်ရွေးပါ':'ဖုန်းနံပါတ် သို့မဟုတ် စကားဝှက် မှားနေပါသည်');return}
           Auth.start(a);if(a.role!=='owner'&&a.pending===true)waitScreen(a);else enter();
         }
@@ -4134,23 +4015,7 @@ function authScreen(saved){
     };
   };
   const S0=()=>Store.d.settings;
-  {let pr='';try{pr=sessionStorage.getItem('shoppos.preRole')||'';sessionStorage.removeItem('shoppos.preRole')}catch(e){}if(pr==='owner'||pr==='accountant')pick(pr);else draw()}
-}
-/* after a successful server login, go straight in (no second login page) */
-async function autoEnter(){
-  const A=window.__autoLogin;window.__autoLogin=null;if(!A)return false;
-  try{
-    const u=Auth.cleanPhone(A.phone).toLowerCase();let a=Auth.find(u);
-    if(!a){
-      if(A.role!=='owner'||Store.list('accounts').some(x=>x.role==='owner'))return false;
-      a=await Auth.make(A.name||u,u,A.pw,'owner');await Store.put('accounts',a);
-    }else if(await Auth.hash(A.pw,a.salt)!==a.hash){
-      const s2=uid('s');a=Object.assign({},a,{salt:s2,hash:await Auth.hash(A.pw,s2)});await Store.put('accounts',a);
-    }
-    if(a.active===false||(a.role==='owner')!==(A.role==='owner'))return false;
-    Auth.start(a);if(a.role!=='owner'&&a.pending===true)waitScreen(a);else enter();
-    return true;
-  }catch(e){console.error(e);return false}
+  draw();
 }
 function acctEditSheet(a,after){
   if(!a)return;
@@ -4203,13 +4068,10 @@ function nameSheet(){
 function mySheet(){Sheet.open({title:'ကျွန်ုပ်၏ အကောင့်',small:true,body:'<p class="msg"><b>'+esc(Auth.me.name)+'</b>'+(Auth.me.device?'':' · @'+esc(Auth.me.username))+'<br>'+(Auth.owner()?'ဆိုင်ပိုင်ရှင်':'ငွေကိုင်')+'</p>',footer:'<button class="btn block" id="myNm" style="margin-bottom:8px">အမည် ပြောင်းမည်</button>'+'<button class="btn block" id="myClr" style="margin-bottom:8px">'+ico('sliders')+'Tab / စာသား အရောင် ချိန်းမည်</button>'+'<button class="btn block" id="myPrn" style="margin-bottom:8px">'+ico('print')+'Printer ချိတ်ဆက်ရန်</button><div class="row2">'+(Auth.me.device?'':'<button class="btn" id="myPw">စကားဝှက်ပြောင်းမည်</button>')+'<button class="btn out" id="myOut">ထွက်မည်</button></div>',
   onMount(el){const on=(s,f)=>{const n=el.querySelector(s);if(n)n.onclick=f};on('#myNm',()=>nameSheet());on('#myPrn',()=>printerSheet());on('#myClr',()=>colorSheet());on('#myPw',()=>pwSheet(Auth.me));on('#myOut',()=>Auth.out())}})}
 function accountsSheet(){
-  const body=()=>(pendingList().length?'<div class="sec-t" style="margin-top:0">ခွင့်ပြုချက် စောင့်နေသူများ</div>'+pendingList().map(a=>'<div class="rowf" style="justify-content:space-between;padding:8px 0"><div style="min-width:0"><div class="nm">'+esc(a.name)+'</div><div class="sub">'+esc(a.phone||'')+'</div></div><div class="rowf"><button class="btn pri s" data-ap="'+a.id+'">'+ico('check','s')+'ခွင့်ပြုမည်</button><button class="btn s out" data-rj="'+a.id+'">ပယ်မည်</button></div></div>').join('')+'<div style="height:10px"></div>':'')+'<div class="sec-t" style="margin-top:0">Pair code</div><p class="sub">ငွေကိုင်အကောင့် ဖွင့်ရန် Pair code ထုတ်ပေးပါ — တစ်ခုလျှင် တစ်ကြိမ်သာ သုံးနိုင်ပြီး ၂၄ နာရီအတွင်း သက်တမ်းကုန်မည်</p>'+pcList().map(x=>'<div class="rowf" style="margin:6px 0;justify-content:space-between"><b style="font-size:24px;letter-spacing:.14em">'+esc(x.code)+'</b><span class="rowf"><button class="btn s" data-pcc="'+esc(x.code)+'">ကူးမည်</button><button class="btn s out" data-pcx="'+esc(x.code)+'">ဖျက်မည်</button></span></div>').join('')+'<div class="rowf" style="margin:6px 0 12px"><button class="btn pri s" id="acNew">'+ico('plus','s')+'Pair code အသစ်ထုတ်မည်</button></div>'
+  const body=()=>(pendingList().length?'<div class="sec-t" style="margin-top:0">ခွင့်ပြုချက် စောင့်နေသူများ</div>'+pendingList().map(a=>'<div class="rowf" style="justify-content:space-between;padding:8px 0"><div style="min-width:0"><div class="nm">'+esc(a.name)+'</div><div class="sub">'+esc(a.phone||'')+'</div></div><div class="rowf"><button class="btn pri s" data-ap="'+a.id+'">'+ico('check','s')+'ခွင့်ပြုမည်</button><button class="btn s out" data-rj="'+a.id+'">ပယ်မည်</button></div></div>').join('')+'<div style="height:10px"></div>':'')+'<p class="sub">ငွေကိုင်သည် အကောင့်အသစ်ဖွင့်ရန် ဤဖိတ်ကြားကုဒ်ကို သုံးရပါမည်</p><div class="rowf" style="margin:6px 0 12px;justify-content:space-between"><b style="font-size:24px;letter-spacing:.14em">'+esc(Store.d.settings.inviteCode||'—')+'</b><button class="btn s" id="acNew">ကုဒ်အသစ်</button></div>'
    +Store.list('accounts').sort((a,b)=>a.createdAt-b.createdAt).map(a=>'<div class="rowf" style="justify-content:space-between;border-top:1px solid var(--line);padding:8px 0"><div style="min-width:0"><div class="nm">'+esc(a.name)+(a.active===false?' <span class="w">(ပိတ်ထား)</span>':'')+(a.pending?' <span class="w">(စောင့်ဆိုင်းဆဲ)</span>':'')+'</div><div class="sub">'+(a.device?'ဖုန်း · '+esc(a.phone||a.username.replace('phone-','')):'ဖုန်း · '+esc(a.username))+' · '+(a.role==='owner'?'ဆိုင်ပိုင်ရှင်':'ငွေကိုင်')+'</div></div><div class="rowf"><button class="btn s" data-ae="'+a.id+'">ပြင်မည်</button>'+(a.device?'':'<button class="btn s" data-pw="'+a.id+'">စကားဝှက်</button>')+''+(a.role!=='owner'?'<button class="btn s out" data-ad="'+a.id+'">'+ico('trash','s')+'ဖျက်မည်</button>':'')+(a.role!=='owner'?'<button class="btn s out" data-tg="'+a.id+'">'+(a.active===false?'ပြန်ဖွင့်မည်':'ပိတ်မည်')+'</button>':'')+'</div></div>').join('');
   Sheet.open({title:'အကောင့်များ',body:body(),onMount(el,c){el.addEventListener('click',e=>{
-    if(e.target.closest('#acNew')){const cur=pcList();let cd=rndCode();while(cur.some(x=>x.code===cd))cd=rndCode();Store.putSettings(Object.assign({},Store.d.settings,{pairCodes:cur.concat([{code:cd,exp:Date.now()+864e5,by:Auth.me?Auth.me.name:''}])}));c.setBody(body());return}
-    const pcc=e.target.closest('[data-pcc]'),pcx=e.target.closest('[data-pcx]');
-    if(pcc){try{navigator.clipboard.writeText(pcc.dataset.pcc);toast('ကူးပြီးပါပြီ')}catch(x){toast(pcc.dataset.pcc)}return}
-    if(pcx){Store.putSettings(Object.assign({},Store.d.settings,{pairCodes:pcList().filter(x=>x.code!==pcx.dataset.pcx)}));c.setBody(body());return}
+    if(e.target.closest('#acNew')){Store.putSettings(Object.assign({},Store.d.settings,{inviteCode:rndCode()}));c.setBody(body());return}
     const ap=e.target.closest('[data-ap]'),rj=e.target.closest('[data-rj]');
     if(ap){const a=Store.get('accounts',ap.dataset.ap);if(a){Store.put('accounts',Object.assign({},a,{pending:false,approvedAt:Date.now(),approvedBy:Auth.me?Auth.me.name:''}));setTimeout(()=>c.setBody(body()),60);toast('ခွင့်ပြုပြီးပါပြီ — '+a.name)}return}
     if(rj){const a=Store.get('accounts',rj.dataset.rj);if(a)confirmBox('ပယ်မည်','"'+a.name+'" ၏ တောင်းဆိုမှုကို ပယ်မည်လား။','ပယ်မည်').then(ok=>{if(ok){Store.del('accounts',a.id);c.setBody(body())}});return}
@@ -4801,7 +4663,7 @@ async function doRefresh(){
       toast(n0?'Supabase သို့ '+n0+' ခု ပို့နေသည်...':'Refresh လုပ်နေသည်...');
       const ok=await Store.sync();
       const left=Store.pendingCount();
-      toast(Store.syncErr||(ok?(n0?'Supabase သို့ '+(n0-left)+' ခု ပို့ပြီးပါပြီ':'Refresh ပြီးပါပြီ'):'ချိတ်ဆက်၍ မရပါ — အင်တာနက် စစ်ပြီး Refresh ပြန်နှိပ်ပါ'+(left?' — ဖုန်းထဲတွင် '+left+' ခု သိမ်းထားသည်၊ ရသည်နှင့် အလိုအလျောက် ပို့ပါမည်':' — ရသည်နှင့် အလိုအလျောက် ချိန်ညှိပါမည်')));
+      toast(Store.syncErr||(ok?(n0?'Supabase သို့ '+(n0-left)+' ခု ပို့ပြီးပါပြီ':'Refresh ပြီးပါပြီ'):'အင်တာနက် မရှိသေးပါ'+(left?' — ဖုန်းထဲတွင် '+left+' ခု သိမ်းထားသည်၊ ရသည်နှင့် အလိုအလျောက် ပို့ပါမည်':' — ရသည်နှင့် အလိုအလျောက် ချိန်ညှိပါမည်')));
     }else toast('Refresh ပြီးပါပြီ');
     paintChrome();if(Auth.me)App.render();
   }catch(e){toast('Refresh လုပ်၍ မရပါ')}
@@ -4813,6 +4675,7 @@ const ACT={
   'goto':t=>{if(t.dataset.vstatus){F.vStatus=t.dataset.vstatus;F.vRange='all';F.vQuery=''}App.go(t.dataset.tab)},
   'seg':t=>{const k=t.dataset.key;if(k==='pmode')return;F[k]=t.dataset.val;App.paint(false)},
   'settings':()=>Auth.owner()?settingsSheet():mySheet(),
+  'demo-load':()=>loadDemo(),
   'open-voucher':t=>voucherSheet(t.dataset.id),
   'open-customer':t=>customerDetail(t.dataset.id),
   'new-customer':()=>customerSheet(null),
@@ -4925,7 +4788,7 @@ document.addEventListener('change',function(e){
   $('#tabbarIn').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)App.go(b.dataset.tab)});
   $('#view').innerHTML='<div class="skel"></div><div class="skel" style="height:110px"></div><div class="skel"></div>';
   paintChrome();
-  termsGate().then(()=>Store.init()).then(async()=>{bootHide();
+  termsGate().then(()=>Store.init()).then(async()=>{
     try{if(window.claude&&window.claude.use)Auth.plat=await window.claude.use('user')}catch(e){}
     Store.on(()=>{
       if(Auth.me){const a=Store.get('accounts',Auth.me.id);if(!a||a.active===false){Auth.out();return}Auth.me=a;if(waitOn&&!a.pending){waitOn=false;enter();return}if(waitOn)return}
@@ -4934,8 +4797,7 @@ document.addEventListener('change',function(e){
     });
     paintChrome();
     PL.restoreAll();
-    if(!(await autoEnter())){if(Auth.restore()){if(Auth.me.pending)waitScreen(Auth.me);else enter()}else authScreen()}
-    PG.done();
+    if(Auth.restore()){if(Auth.me.pending)waitScreen(Auth.me);else enter()}else authScreen();
   });
   setInterval(()=>{if(today()!==App.lastDay){App.lastDay=today();App.paint(false);toast('နောက်တစ်နေ့သို့ ရောက်ပါပြီ — မရှင်းရသေးသော ကြွေးများကို ယခင်ရက်မှ လွှဲပြောင်းဟု မှတ်ထားပါသည်')}},30000);
   let _cw=priceCol();window.addEventListener('resize',()=>{const w=priceCol();if(w===_cw)return;_cw=w;const cb=$('#cartBox');if(App.tab==='sell'&&cb&&!cb.contains(document.activeElement))cb.innerHTML=cartHTML()});

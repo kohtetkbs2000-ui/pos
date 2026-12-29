@@ -8,13 +8,14 @@
 /* Layout: iOS-style app shell. Sticky glass header, floating glass tab bar, content in cards and tables.
    Palette: pure white + deep navy only. Paid = soft tint pill with check, Unpaid = solid navy pill. */
 :root{
+  --ink-rgb:10,25,47; --pri-rgb:30,58,138;
   --ink:#0A192F; --royal:#1E3A8A; --paper:#FFFFFF;
   --bg:#FFFFFF; --fg:#0A192F;
-  --mut:rgba(10,25,47,.62); --faint:rgba(10,25,47,.40);
-  --line:rgba(10,25,47,.10); --tint:rgba(10,25,47,.045); --tint2:rgba(30,58,138,.09);
+  --mut:rgba(var(--ink-rgb),.62); --faint:rgba(var(--ink-rgb),.40);
+  --line:rgba(var(--ink-rgb),.10); --tint:rgba(var(--ink-rgb),.045); --tint2:rgba(var(--pri-rgb),.09);
   --card:#FFFFFF; --pri:#1E3A8A; --pri-fg:#FFFFFF; --act:#1E3A8A;
-  --glass:rgba(255,255,255,.76); --scrim:rgba(10,25,47,.40);
-  --shadow:0 1px 2px rgba(10,25,47,.05),0 10px 30px rgba(10,25,47,.07);
+  --glass:rgba(255,255,255,.76); --scrim:rgba(var(--ink-rgb),.40);
+  --shadow:0 1px 2px rgba(var(--ink-rgb),.05),0 10px 30px rgba(var(--ink-rgb),.07);
   --font:"Plus Jakarta Sans","Noto Sans Myanmar","Myanmar Text","Padauk",system-ui,sans-serif;
   --tabh:66px;
   --tab-bg:#0A192F; --tab-fg:rgba(255,255,255,.56); --tab-act:#FFFFFF; --tab-pill:rgba(255,255,255,.15);
@@ -63,7 +64,7 @@ h1{font-size:23px;font-weight:800;line-height:1.5;letter-spacing:-.01em;text-wra
 @keyframes prShake{0%,100%{transform:none}20%{transform:translateY(-1.5px) rotate(-4deg)}45%{transform:translateY(1px) rotate(3deg)}70%{transform:translateY(-1px) rotate(-2deg)}}
 @keyframes prPaper{0%{transform:translateY(-7px);opacity:0}25%{opacity:1}100%{transform:translateY(0);opacity:1}}
 @keyframes prSheen{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
-@keyframes prRing{from{box-shadow:0 0 0 0 rgba(30,58,138,.45)}to{box-shadow:0 0 0 12px rgba(30,58,138,0)}}
+@keyframes prRing{from{box-shadow:0 0 0 0 rgba(var(--pri-rgb),.45)}to{box-shadow:0 0 0 12px rgba(var(--pri-rgb),0)}}
 .ic-print .pp{transform-box:fill-box}
 .printing{position:relative;overflow:hidden}
 .printing .ic-print{animation:prShake .7s ease-in-out}
@@ -84,7 +85,7 @@ h1{font-size:23px;font-weight:800;line-height:1.5;letter-spacing:-.01em;text-wra
 .hero .eb::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:8px;vertical-align:1px;animation:livePulse 1.8s ease-out infinite}
 .tile{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
 .tile.tap:active,.hero.tap:active{transform:scale(.97)}
-@media (hover:hover){.tile.tap:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(10,25,47,.14)}}
+@media (hover:hover){.tile.tap:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(var(--ink-rgb),.14)}}
 .enter .tile{animation:tilePop .6s cubic-bezier(.2,.8,.2,1) both}
 .enter .tiles .tile:nth-child(2){animation-delay:.08s}
 .enter>*:nth-child(3) .tile{animation-delay:.12s}.enter>*:nth-child(3) .tile:nth-child(2){animation-delay:.2s}
@@ -98,7 +99,7 @@ h1{font-size:23px;font-weight:800;line-height:1.5;letter-spacing:-.01em;text-wra
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px;min-width:0}
 .card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .card-h h3{font-size:16px;font-weight:700;line-height:1.5}
-.hero{background:linear-gradient(145deg,#0A192F 0%,#1E3A8A 100%);color:#fff;border-radius:26px;padding:20px;margin-bottom:14px;box-shadow:0 14px 34px rgba(10,25,47,.28);border:1px solid rgba(255,255,255,.12)}
+.hero{background:linear-gradient(145deg,var(--ink) 0%,var(--royal) 100%);color:#fff;border-radius:26px;padding:20px;margin-bottom:14px;box-shadow:0 14px 34px rgba(var(--ink-rgb),.28);border:1px solid rgba(255,255,255,.12)}
 .hero .eb{font-size:13px;opacity:.78}
 .hero .big{font:800 38px/1.3 var(--font);letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
 .hero .big small{font-size:15px;font-weight:600;opacity:.8;margin-left:6px}
@@ -134,7 +135,7 @@ h1{font-size:23px;font-weight:800;line-height:1.5;letter-spacing:-.01em;text-wra
 .search .inp{padding-left:40px}
 .seg{display:flex;gap:2px;background:var(--tint);border-radius:13px;padding:3px}
 .seg button{flex:1;border:0;background:transparent;border-radius:10px;min-height:36px;padding:2px 8px;font-size:13.5px;font-weight:600;color:var(--mut);transition:background .2s,color .2s,box-shadow .2s}
-.seg button[aria-pressed="true"]{background:var(--card);color:var(--fg);box-shadow:0 1px 4px rgba(10,25,47,.16)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--fg);box-shadow:0 1px 4px rgba(var(--ink-rgb),.16)}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:1px 11px;font-size:12px;font-weight:700;line-height:1.8;white-space:nowrap}
 .pill.paid{background:var(--tint2);color:var(--fg)}
 .pill.unpaid{background:var(--pri);color:var(--pri-fg)}
@@ -177,7 +178,7 @@ h1{font-size:23px;font-weight:800;line-height:1.5;letter-spacing:-.01em;text-wra
 .prod.added{animation:pop .3s}
 @media (min-width:768px) and (min-height:561px){.sell{grid-template-columns:1.05fr 1fr;align-items:start}.prods{max-height:none;grid-template-columns:repeat(3,1fr)}.prods-card{position:static}}
 .cobar{position:fixed;z-index:55;left:0;right:0;bottom:calc(var(--tabh) + 12px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));pointer-events:none}
-.cobar-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:20px;background:var(--pri);color:var(--pri-fg);box-shadow:0 12px 30px rgba(10,25,47,.35);pointer-events:auto;animation:rise .35s both}
+.cobar-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:20px;background:var(--pri);color:var(--pri-fg);box-shadow:0 12px 30px rgba(var(--ink-rgb),.35);pointer-events:auto;animation:rise .35s both}
 .cobar-in .t{flex:1;min-width:0;line-height:1.4}
 .cobar-in .t b{display:block;font:800 18px/1.4 var(--font);font-variant-numeric:tabular-nums}
 .cobar-in .t span{font-size:12px;opacity:.8}
@@ -212,7 +213,7 @@ h1{font-size:23px;font-weight:800;line-height:1.5;letter-spacing:-.01em;text-wra
 .meter i{display:block;height:100%;border-radius:99px;background:var(--pri)}
 
 /* tab bar */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--tab-bg);border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(10,25,47,.22);padding-top:7px;padding-bottom:calc(7px + env(safe-area-inset-bottom,0px));padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--tab-bg);border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(var(--ink-rgb),.22);padding-top:7px;padding-bottom:calc(7px + env(safe-area-inset-bottom,0px));padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
 .tabbar-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
 .tab{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 0;color:var(--tab-fg);font-size:10.5px;line-height:1.5;white-space:nowrap;transition:color .2s}
 .tab .pl{display:grid;place-items:center;width:48px;height:30px;border-radius:15px;transition:background .25s,transform .25s}
@@ -223,7 +224,7 @@ h1{font-size:23px;font-weight:800;line-height:1.5;letter-spacing:-.01em;text-wra
 /* sheets */
 .sheet-root{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center}
 .scrim{position:absolute;inset:0;background:var(--scrim);opacity:0;transition:opacity .3s}
-.sheet{position:relative;width:100%;max-width:640px;max-height:92%;display:flex;flex-direction:column;background:var(--bg);border-radius:26px 26px 0 0;box-shadow:0 -12px 50px rgba(10,25,47,.28);transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.9,.25,1);padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet{position:relative;width:100%;max-width:640px;max-height:92%;display:flex;flex-direction:column;background:var(--bg);border-radius:26px 26px 0 0;box-shadow:0 -12px 50px rgba(var(--ink-rgb),.28);transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.9,.25,1);padding-bottom:env(safe-area-inset-bottom,0px)}
 .sheet-root.in .scrim{opacity:1}
 .sheet-root.in .sheet{transform:none}
 .grab{width:38px;height:5px;border-radius:9px;background:var(--line);margin:8px auto 0;flex:none}
@@ -251,8 +252,8 @@ h1{font-size:23px;font-weight:800;line-height:1.5;letter-spacing:-.01em;text-wra
 .sec-t{font-size:14px;font-weight:700;margin:16px 0 8px}.pv{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 2px;font:inherit;color:inherit;cursor:pointer}.pv:last-child{border-bottom:0}.pv .pn{font-size:12px;letter-spacing:.04em;color:var(--mut);text-transform:uppercase}.pv .pa{font-size:18px;font-weight:700}.pv .pa small{font-size:11px;font-weight:500;color:var(--faint)}.rcv .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit;text-align:left}.rcv .row.btnr{cursor:pointer}.sec-t>.ic{width:18px;height:18px;margin-right:7px;vertical-align:-3px;color:var(--mut)}.swl{display:flex;align-items:center;gap:10px;min-width:0}.swl .ic{color:var(--mut);flex:none;width:20px;height:20px}
 .prev{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;position:relative;margin:8px 0 12px}
 .prev-in{transform-origin:top left;width:max-content;padding:10px}
-.prev.edt [data-ed]{cursor:pointer;outline:1px dashed rgba(10,25,47,.3);outline-offset:2px;border-radius:3px}
-.prev.edt [data-ed].sel{outline:2px solid #0A192F;background:rgba(10,25,47,.07)}
+.prev.edt [data-ed]{cursor:pointer;outline:1px dashed rgba(var(--ink-rgb),.3);outline-offset:2px;border-radius:3px}
+.prev.edt [data-ed].sel{outline:2px solid var(--ink);background:rgba(var(--ink-rgb),.07)}
 .edp{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px;margin:0 0 14px}
 .edp input[type=range]{width:100%;accent-color:var(--pri);margin:4px 0}
 .edp .rw{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px}
@@ -300,7 +301,7 @@ body.noauth #app,body.noauth .tabbar,body.noauth .cobar{display:none!important}
 .auth{max-width:420px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 18px 40px}
 .auth img.lg{display:block;max-height:84px;max-width:60%;margin:0 auto 10px}
 .auth h2{font-size:22px;text-align:center;margin-bottom:4px}
-.rolebtn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;color:var(--fg);box-shadow:0 1px 4px rgba(10,25,47,.08);transition:transform .15s}
+.rolebtn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;color:var(--fg);box-shadow:0 1px 4px rgba(var(--ink-rgb),.08);transition:transform .15s}
 .rolebtn:active{transform:scale(.98)}
 .rolebtn .ri{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:14px;background:var(--tab-bg);color:#fff}
 .rolebtn b{display:block;font-size:17px;line-height:1.5}.rolebtn small{display:block;color:var(--mut);font-size:12.5px;line-height:1.5}
@@ -343,7 +344,7 @@ textarea.inp{line-height:1.6;resize:vertical}
 .sw{-webkit-appearance:none;appearance:none;width:48px;height:28px;border-radius:99px;background:#CBD5E1;position:relative;cursor:pointer;flex:none;transition:background .2s;margin:0}
 .sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .sw:checked{background:var(--royal)}.sw:checked::after{left:23px}
-.hero-t{position:relative;overflow:hidden;isolation:isolate;border:2.5px solid rgba(255,255,255,.55);box-shadow:0 12px 30px rgba(10,25,47,.35),inset 0 0 0 1px rgba(255,255,255,.12)}
+.hero-t{position:relative;overflow:hidden;isolation:isolate;border:2.5px solid rgba(255,255,255,.55);box-shadow:0 12px 30px rgba(var(--ink-rgb),.35),inset 0 0 0 1px rgba(255,255,255,.12)}
 .hero-t .hb-c{position:relative;z-index:3;text-shadow:0 1px 8px rgba(0,20,60,.55)}
 .hero-t .big{font-size:clamp(28px,9vw,38px)}
 .hero-t .hb-tg{margin-top:6px;font:800 17px/1.3 var(--font);color:#fff}
@@ -358,6 +359,7 @@ textarea.inp{line-height:1.6;resize:vertical}
 .tw{position:absolute;left:0;top:-13px;width:200%;height:14px;fill:rgba(56,189,248,.80)}
 .tw1{fill:rgba(186,230,253,.55);animation:twx 6s linear infinite;top:-16px}
 .tw2{animation:twx 3.6s linear infinite reverse}
+html.themed .tw-body{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.12) 55%,rgba(var(--pri-rgb),.6))}html.themed .tw{fill:rgba(255,255,255,.34)}html.themed .tw1{fill:rgba(255,255,255,.22)}
 @keyframes twx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .tb{position:absolute;bottom:4%;width:var(--s);height:var(--s);border-radius:50%;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);opacity:0;animation:tbu 4.6s ease-in infinite;animation-delay:var(--t)}
 @keyframes tbu{0%{bottom:4%;opacity:0}15%{opacity:.9}100%{bottom:92%;opacity:0}}
@@ -377,7 +379,7 @@ textarea.inp{line-height:1.6;resize:vertical}
   body{font-size:14px;line-height:1.55}
   body::before{display:none}
   /* left navigation rail instead of bottom tab bar */
-  .tabbar{top:0;bottom:0;left:0;right:auto;width:calc(var(--rail) + env(safe-area-inset-left,0px));border-radius:0 20px 20px 0;box-shadow:6px 0 24px rgba(10,25,47,.18);padding:6px 4px 6px max(4px,env(safe-area-inset-left,0px))}
+  .tabbar{top:0;bottom:0;left:0;right:auto;width:calc(var(--rail) + env(safe-area-inset-left,0px));border-radius:0 20px 20px 0;box-shadow:6px 0 24px rgba(var(--ink-rgb),.18);padding:6px 4px 6px max(4px,env(safe-area-inset-left,0px))}
   .tabbar-in{display:flex;flex-direction:column;height:100%;max-width:none;margin:0;gap:2px;overflow-y:auto;overflow-x:hidden;justify-content:flex-start}
   .tab{flex:0 0 auto;padding:4px 0;font-size:10px;line-height:1.35;white-space:normal;text-align:center;min-height:46px;justify-content:center}
   .tab .pl{width:44px;height:26px}
@@ -475,7 +477,7 @@ button,[data-act],.prod,.tab,.seg button,select,label{touch-action:manipulation}
 .prod{contain:layout style}#cartBox{contain:layout style}
 @media (pointer:coarse){
   .top{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)}
-  .card{box-shadow:0 1px 4px rgba(10,25,47,.07)}
+  .card{box-shadow:0 1px 4px rgba(var(--ink-rgb),.07)}
   .btn.pri{background-image:none}
 }
 /* ===== Motion polish ===== */
@@ -525,9 +527,10 @@ button,[data-act],.prod,.tab,.seg button,select,label{touch-action:manipulation}
 .ossteps button[aria-pressed="true"]{background:var(--pri);color:var(--pri-fg);border-color:var(--pri)}
 .ossteps button[aria-pressed="true"] .n{background:rgba(255,255,255,.25)}
 .ossteps button.past{background:var(--tint2)}
-.catlist{margin-bottom:10px;max-height:236px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--card);border-radius:14px;box-shadow:0 1px 4px rgba(10,25,47,.10)}
+.catlist{margin-bottom:10px;max-height:236px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--card);border-radius:14px;box-shadow:0 1px 4px rgba(var(--ink-rgb),.10)}
 .catlist button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:46px;padding:8px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--fg);font-size:14.5px;font-weight:600;text-align:left}
 .catlist button:last-child{border-bottom:0}
+.cattg{justify-content:space-between;margin-bottom:8px}.cattg .cn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .catlist button[aria-pressed="true"]{background:var(--tint)}
 .catlist .cn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .catlist .ck{flex:none;color:var(--pri,#2b44b8);font-weight:800}
@@ -568,7 +571,7 @@ button,[data-act],.prod,.tab,.seg button,select,label{touch-action:manipulation}
 .osm b{font-size:11px;font-variant-numeric:tabular-nums;min-width:30px;text-align:right}
 @keyframes osFill{from{width:0}to{width:var(--w)}}
 @keyframes osSheen{0%{transform:translateX(-120%)}60%,100%{transform:translateX(120%)}}
-@keyframes osRing{0%{box-shadow:0 0 0 0 var(--ac,rgba(30,58,138,.5))}100%{box-shadow:0 0 0 10px rgba(30,58,138,0)}}
+@keyframes osRing{0%{box-shadow:0 0 0 0 var(--ac,rgba(var(--pri-rgb),.5))}100%{box-shadow:0 0 0 10px rgba(var(--pri-rgb),0)}}
 .ossteps.scroll{overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.ossteps.scroll::-webkit-scrollbar{display:none}
 .ossteps button{animation:rise .4s calc(var(--i,0)*70ms + .1s) both;transition:transform .15s,background .25s,color .25s,border-color .25s}
 .ossteps button:active{transform:scale(.95)}
@@ -1507,7 +1510,7 @@ function scanSheet(onCode,cont){
       q('#bcMan').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();q('#bcOk').click()}});
       const camErr=e=>(e&&e.name==='NotAllowedError'&&!(stream&&stream.active))?'ကင်မရာ ခွင့်ပြုချက် မရှိပါ — Browser / App ၏ Permissions တွင် Camera ကို ခွင့်ပြုပါ။ (သို့မဟုတ် ကုဒ်ကို ရိုက်ထည့်ပါ)':'ကင်မရာ ဖွင့်၍ မရပါ — ကုဒ်ကို ရိုက်ထည့်ပါ။';
       const startCam=async()=>{
-        stopCam();const my=gen;msg.textContent='ကင်မရာ ဖွင့်နေသည်...';
+        vid.parentNode.hidden=false;stopCam();const my=gen;msg.textContent='ကင်မရာ ဖွင့်နေသည်...';
         if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg.textContent='ဤစက်/browser တွင် ကင်မရာ သုံး၍ မရပါ — Bluetooth/USB scanner သုံးပါ သို့မဟုတ် ကုဒ်ကို ရိုက်ထည့်ပါ။';return}
         try{
           if(!det&&'BarcodeDetector' in window){
@@ -1534,7 +1537,7 @@ function scanSheet(onCode,cont){
                 if(cont&&c===last&&now-seenT<1200)lastT=now;
                 seenT=now;hit(c)}
             }catch(e){}busy=false},220);
-        }catch(e){if(my===gen){if(stream&&stream.active&&vid&&vid.srcObject)msg.textContent='Barcode ကို အနီရောင်မျဉ်းပေါ် အလျားလိုက် ချိန်ပါ';else msg.textContent=camErr(e)+' ['+((e&&e.name)||'Error')+']'}}
+        }catch(e){if(my===gen){if(stream&&stream.active&&vid&&vid.srcObject)msg.textContent='Barcode ကို အနီရောင်မျဉ်းပေါ် အလျားလိုက် ချိန်ပါ';else{msg.textContent=camErr(e)+' ['+((e&&e.name)||'Error')+']';vid.parentNode.hidden=true;q('#bcPhoto').classList.add('pri');msg.textContent+=' — "ဓာတ်ပုံရိုက်၍ ဖတ်မည်" ကို သုံးနိုင်ပါသည်။'}}}
       };
       /* fallback when live camera is blocked (e.g. WebView without camera permission): take a photo and decode it */
       q('#bcFile').onchange=async()=>{const f=q('#bcFile').files&&q('#bcFile').files[0];q('#bcFile').value='';if(!f)return;
@@ -2310,7 +2313,10 @@ function catBar(key){
   const o=[['','အားလုံး ('+ps.length+')']].concat(cats.map(c=>[c,esc(c)+' ('+(cnt[c]||0)+')']));
   if(none)o.push([CAT_NONE,'အမျိုးအစားမရှိ ('+none+')']);
   const cur=F[key]||'';
-  return '<div class="catlist" role="group" aria-label="အမျိုးအစား">'+o.map(x=>{const on=String(cur)===String(x[0]);return '<button type="button" data-act="seg" data-key="'+key+'" data-val="'+x[0]+'" aria-pressed="'+on+'"><span class="cn">'+x[1]+'</span><span class="ck" aria-hidden="true">'+(on?'✓':'')+'</span></button>'}).join('')+'</div>';
+  const open=!!F[key+'Open'],sel=o.find(x=>String(x[0])===String(cur))||o[0];
+  const tg='<button type="button" class="btn block cattg'+(cur?' pri':'')+'" data-act="cat-toggle" data-key="'+key+'" aria-expanded="'+open+'"><span class="cn">'+(cur?sel[1]:'အမျိုးအစားအလိုက် ပြသရန်')+'</span><span aria-hidden="true">'+(open?'▲':'▼')+'</span></button>';
+  if(!open)return tg;
+  return tg+'<div class="catlist" role="group" aria-label="အမျိုးအစား">'+o.map(x=>{const on=String(cur)===String(x[0]);return '<button type="button" data-act="seg" data-key="'+key+'" data-val="'+x[0]+'" aria-pressed="'+on+'"><span class="cn">'+x[1]+'</span><span class="ck" aria-hidden="true">'+(on?'✓':'')+'</span></button>'}).join('')+'</div>';
 }
 const catMatch=(p,v)=>!v||(v===CAT_NONE?!(p.cat||'').trim():(p.cat||'').trim()===v);
 function unitList(){const a=(Store.d.settings.units||[]).slice();Store.list('products').forEach(p=>{const u=(p.unit||'').trim();if(u&&a.indexOf(u)<0)a.push(u)});return a}
@@ -2362,7 +2368,7 @@ function dupAsk(matches,o){
 function productSheet(id){
   const p=id?Store.get('products',id):null;
   const ctl=Sheet.open({title:p?'ကုန်ပစ္စည်း ပြင်ဆင်မည်':'ကုန်ပစ္စည်းအသစ်',
-    body:'<div class="field"><label class="lbl" for="pName">ပစ္စည်းအမည်</label><input class="inp" id="pName" value="'+esc(p?p.name:'')+'" placeholder="ဥပမာ - ဆန်ကောင်း (၁ ပြည်)" autocomplete="off"><div id="pDup" aria-live="polite"></div></div>'
+    body:(p?'<button type="button" class="btn block" id="pBuyers" style="margin-bottom:10px">ဘယ်သူတွေ ဝယ်သွားလဲ</button>':'')+'<div class="field"><label class="lbl" for="pName">ပစ္စည်းအမည်</label><input class="inp" id="pName" value="'+esc(p?p.name:'')+'" placeholder="ဥပမာ - ဆန်ကောင်း (၁ ပြည်)" autocomplete="off"><div id="pDup" aria-live="polite"></div></div>'
      +'<div class="field"><label class="lbl" for="pCat">အမျိုးအစား (category)</label><select class="inp" id="pCat"><option value="">— မရွေးရသေး —</option>'+prodCatList().map(c=>'<option value="'+esc(c)+'"'+(p&&(p.cat||'')===c?' selected':'')+'>'+esc(c)+'</option>').join('')+'<option value="__new">＋ အမျိုးအစားအသစ် ထည့်မည်</option></select></div><div class="field" id="pCatNewBox" hidden><input class="inp" id="pCatNew" placeholder="အမျိုးအစား အမည်အသစ် (ဥပမာ - ဂျာစီ)" aria-label="အမျိုးအစား အမည်အသစ်"></div>'
      +'<div class="two"><div class="field"><label class="lbl" for="pPrice">ရောင်းဈေး (ကျပ်)</label><input class="inp" id="pPrice" inputmode="numeric" value="'+(p?p.price:'')+'"></div>'
      +'<div class="field"><label class="lbl" for="pStock">လက်ကျန် အရေအတွက်</label><input class="inp" id="pStock" inputmode="numeric" value="'+(p?p.stock:'')+'"></div></div>'
@@ -2385,6 +2391,7 @@ function productSheet(id){
       el.querySelector('#pBcGen').onclick=()=>{const g=BC.gen();bcIn.value=g.code;bcNextP=g.next;bcPaint()};
       el.querySelector('#pBcScan').onclick=()=>scanSheet(c=>{bcIn.value=c;bcNextP=null;bcPaint();toast('Barcode ထည့်ပြီးပါပြီ');return true},false);
       el.querySelector('#pBcPrint').onclick=()=>BC.print({name:el.querySelector('#pName').value.trim()||'—',price:Math.round(num(el.querySelector('#pPrice').value)),barcode:bcIn.value.trim()},el.querySelector('#pBcN').value);
+      const bb=el.querySelector('#pBuyers');if(bb)bb.onclick=()=>itemBuyers(p.id);
       const nameEl=el.querySelector('#pName');
       nameEl.addEventListener('input',()=>{
         const m=p&&dupKey(nameEl.value)===dupKey(p.name)?[]:dupMatches(nameEl.value,p&&p.id);
@@ -2477,10 +2484,10 @@ function productView(id){
   const p=Store.get('products',id);if(!p)return;
   const tiers=(p.tiers||[]).slice().sort((a,b)=>a.min-b.min);
   Sheet.open({title:p.name,small:true,
-   body:'<dl class="kv"><dt>ရောင်းဈေး (၁ '+esc(p.unit||'ခု')+')</dt><dd><b>'+ks(p.price)+'</b> ကျပ်</dd><dt>လက်ကျန်</dt><dd><span class="stock '+(p.stock<=0?'out':p.stock<=(p.low==null?5:p.low)?'low':'ok')+'">'+ks(p.stock)+'</span> '+esc(p.unit||'')+'</dd>'+(p.sku?'<dt>ကုဒ်</dt><dd>'+esc(p.sku)+'</dd>':'')+(p.barcode?'<dt>Barcode</dt><dd>'+esc(p.barcode)+'</dd>':'')+'</dl>'
+   body:'<button type="button" class="btn block" id="vpBuy" style="margin-bottom:10px">ဘယ်သူတွေ ဝယ်သွားလဲ</button><dl class="kv"><dt>ရောင်းဈေး (၁ '+esc(p.unit||'ခု')+')</dt><dd><b>'+ks(p.price)+'</b> ကျပ်</dd><dt>လက်ကျန်</dt><dd><span class="stock '+(p.stock<=0?'out':p.stock<=(p.low==null?5:p.low)?'low':'ok')+'">'+ks(p.stock)+'</span> '+esc(p.unit||'')+'</dd>'+(p.sku?'<dt>ကုဒ်</dt><dd>'+esc(p.sku)+'</dd>':'')+(p.barcode?'<dt>Barcode</dt><dd>'+esc(p.barcode)+'</dd>':'')+'</dl>'
     +'<div class="sec-t">လက်ကားဈေး</div>'+(tiers.length?'<div class="tbl-wrap"><table class="tbl"><thead><tr><th>အရေအတွက်</th><th class="r">တစ်ခုဈေး</th></tr></thead><tbody>'+tiers.map(t=>'<tr><td>'+ks(t.min)+' '+esc(p.unit||'ခု')+' နှင့်အထက်</td><td class="r"><b>'+ks(t.price)+'</b> ကျပ်</td></tr>').join('')+'</tbody></table></div>':'<p class="sub">လက်ကားဈေး မသတ်မှတ်ထားပါ</p>'),
    footer:'<div class="row2"><button class="btn" id="vpX">ပိတ်မည်</button><button class="btn pri" id="vpBc">'+(p.barcode?ico('print')+'Barcode ပရင့်':ico('tag')+'Barcode ထုတ်မည်')+'</button></div>',onMount(el,c){el.querySelector('#vpX').onclick=()=>c.close();
-     el.querySelector('#vpBc').onclick=()=>{const cur=Store.get('products',id);if(!cur)return;if(cur.barcode){BC.print(cur,1);return}if(bcAssign([id]).length){c.close();App.paint(false);bcAutoSheet(id)}}}});
+     el.querySelector('#vpBuy').onclick=()=>itemBuyers(id);el.querySelector('#vpBc').onclick=()=>{const cur=Store.get('products',id);if(!cur)return;if(cur.barcode){BC.print(cur,1);return}if(bcAssign([id]).length){c.close();App.paint(false);bcAutoSheet(id)}}}});
 }
 function customerSheet(id,after){
   const c=id?Store.get('customers',id):null;
@@ -3266,28 +3273,51 @@ function restoreData(j){
   if(j.settings)Store.putSettings(Object.assign({},Store.d.settings,j.settings,{logo:j.settings.logo||Store.d.settings.logo,logoSize:j.settings.logoSize||Store.d.settings.logoSize}));
   toast('ပြန်သွင်းပြီးပါပြီ — ဒေတာ '+n+' ခု');
 }
-const TabTheme={K:'shoppos.tabTheme',DEF:{bg:'#0A192F',fg:'#939AA3',act:'#FFFFFF'},
+const TabTheme={K:'shoppos.tabTheme',DEF:{main:'#1E3A8A',bg:'#0A192F',fg:'#939AA3',act:'#FFFFFF'},
   get(){try{const t=JSON.parse(LL.get(this.K)||'{}');return t&&typeof t==='object'?t:{}}catch(e){return {}}},
   set(t){LL.put(this.K,JSON.stringify(t));this.apply()},
-  rgba(h,a){const m=/^#([0-9a-f]{6})$/i.exec(h||'');if(!m)return '';const n=parseInt(m[1],16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'},
+  rgb(h){const m=/^#([0-9a-f]{6})$/i.exec(h||'');if(!m)return null;const n=parseInt(m[1],16);return [n>>16&255,n>>8&255,n&255]},
+  hex(c){return '#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('').toUpperCase()},
+  mix(c,d,p){return c.map((v,i)=>v*(1-p)+d[i]*p)},
+  rgba(h,a){const c=this.rgb(h);return c?'rgba('+c.join(',')+','+a+')':''},
+  /* အရောင်တစ်ခုမှ theme တစ်ခုလုံး တွက်ထုတ်သည်။ ဖျော့လွန်းလျှင် စာဖတ်ရလွယ်အောင် ရင့်ပေးသည် */
+  palette(main){
+    let c=this.rgb(main);if(!c)return null;
+    const lum=x=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(x[0])+.7152*f(x[1])+.0722*f(x[2])};
+    for(let i=0;i<20&&1.05/(lum(c)+.05)<5.5;i++)c=this.mix(c,[0,0,0],.08);
+    c=c.map(Math.round);
+    const ink=this.mix(c,[0,0,0],.55).map(Math.round),w=[255,255,255];
+    return {pri:this.hex(c),ink:this.hex(ink),inkRgb:ink.join(','),priRgb:c.join(','),bg:this.hex(this.mix(c,w,.94)),card:'#FFFFFF'};
+  },
   apply(){const t=this.get(),r=document.documentElement.style,sp=(k,v)=>{if(v)r.setProperty(k,v);else r.removeProperty(k)};
-    sp('--tab-bg',t.bg);sp('--tab-fg',t.fg);sp('--tab-act',t.act);sp('--tab-pill',t.act?this.rgba(t.act,.15):'');
-    const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t.bg||this.DEF.bg)}};
+    const p=t.main&&t.main.toUpperCase()!==this.DEF.main?this.palette(t.main):null;
+    document.documentElement.classList.toggle('themed',!!p);
+    sp('--pri',p&&p.pri);sp('--royal',p&&p.pri);sp('--act',p&&p.pri);
+    sp('--ink',p&&p.ink);sp('--fg',p&&p.ink);sp('--ink-rgb',p&&p.inkRgb);sp('--pri-rgb',p&&p.priRgb);
+    sp('--bg',p&&p.bg);sp('--card',p&&p.card);
+    sp('--mut',p&&'rgba('+p.inkRgb+',.66)');sp('--faint',p&&'rgba('+p.inkRgb+',.42)');
+    sp('--line',p&&'rgba('+p.priRgb+',.16)');sp('--tint',p&&'rgba('+p.priRgb+',.07)');sp('--tint2',p&&'rgba('+p.priRgb+',.14)');
+    sp('--glass',p&&this.rgba(p.bg,.8));sp('--scrim',p&&'rgba('+p.inkRgb+',.42)');
+    sp('--tab-bg',t.bg||(p&&p.ink));sp('--tab-fg',t.fg);sp('--tab-act',t.act);sp('--tab-pill',t.act?this.rgba(t.act,.15):'');
+    const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t.bg||(p&&p.ink)||this.DEF.bg)}};
 TabTheme.apply();
 function colorSheet(){
   const T=TabTheme,row=(id,lb)=>'<div class="rowf" style="justify-content:space-between;flex-wrap:nowrap;margin-bottom:12px"><label class="lbl" for="'+id+'" style="margin:0">'+lb+'</label><input type="color" id="'+id+'" style="width:60px;height:40px;border:0;padding:0;background:none;flex:none"></div>';
-  const presets=[['#0A192F','ပင်လယ်ရောင်'],['#111111','အနက်'],['#14532D','စိမ်း'],['#7F1D1D','အနီရင့်'],['#4C1D95','ခရမ်း'],['#0F766E','စိမ်းပြာ'],['#9A3412','လိမ္မော်ရင့်']];
-  Sheet.open({title:'Tab အရောင် ချိန်းမည်',small:true,
-    body:'<div style="background:var(--tab-bg);border-radius:16px;padding:12px 8px;display:flex;justify-content:space-around;margin-bottom:14px"><span style="color:var(--tab-act);font-weight:700">ရွေးထားသည့် Tab</span><span style="color:var(--tab-fg)">အခြား Tab</span></div>'
-     +row('tcBg','Tab နောက်ခံအရောင်')+row('tcFg','Tab စာသား (မရွေးထားသည့်)')+row('tcAct','Tab စာသား (ရွေးထားသည့်)')
-     +'<div class="lbl">အမြန်ရွေးရန် (နောက်ခံ)</div><div class="rowf" style="gap:8px;margin:6px 0 10px">'+presets.map(x=>'<button type="button" data-bg="'+x[0]+'" aria-label="'+x[1]+'" style="width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:'+x[0]+'"></button>').join('')+'</div>'
-     +'<p class="sub">ဤဖုန်း/စက်ထဲတွင်သာ သိမ်းပါမည် — စက်တစ်လုံးချင်းစီ ကိုယ်ကြိုက်သလို ရွေးနိုင်ပါသည်။</p>',
+  const presets=[['#1E3A8A','ပြာရင့် (မူလ)'],['#262626','အနက်'],['#166534','စိမ်း'],['#0F766E','စိမ်းပြာ'],['#B91C1C','အနီ'],['#BE185D','ပန်းရောင်'],['#6D28D9','ခရမ်း'],['#C2410C','လိမ္မော်'],['#78350F','အညို']];
+  Sheet.open({title:'Theme အရောင် ချိန်းမည်',small:true,
+    body:'<div class="lbl">အရောင်ရွေးပါ — App တစ်ခုလုံး ပြောင်းပါမည်</div><div class="rowf" style="gap:10px;margin:8px 0 14px;flex-wrap:wrap">'+presets.map(x=>'<button type="button" data-main="'+x[0]+'" aria-label="'+x[1]+'" title="'+x[1]+'" style="width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:'+x[0]+'"></button>').join('')+'</div>'
+     +row('tcMain','ကိုယ်ကြိုက်သည့် အရောင်')
+     +'<details style="margin:4px 0 10px"><summary class="lbl" style="cursor:pointer">Tab အရောင် သီးသန့်ပြင်ရန်</summary><div style="margin-top:10px">'+row('tcBg','Tab နောက်ခံအရောင်')+row('tcFg','Tab စာသား (မရွေးထားသည့်)')+row('tcAct','Tab စာသား (ရွေးထားသည့်)')+'</div></details>'
+     +'<p class="sub">ဤဖုန်း/စက်ထဲတွင်သာ သိမ်းပါမည်။ ဘောက်ချာ ပရင့်အရောင် မပြောင်းပါ။</p>',
     footer:'<button class="btn block" id="tcReset">ပုံမှန်အရောင် ပြန်ထားမည်</button>',
     onMount(el){
-      const g=id=>el.querySelector('#'+id),load=()=>{const t=T.get();g('tcBg').value=t.bg||T.DEF.bg;g('tcFg').value=t.fg||T.DEF.fg;g('tcAct').value=t.act||T.DEF.act};
+      const g=id=>el.querySelector('#'+id),load=()=>{const t=T.get(),p=t.main?T.palette(t.main):null;g('tcMain').value=t.main||T.DEF.main;g('tcBg').value=t.bg||(p?p.ink:T.DEF.bg);g('tcFg').value=t.fg||T.DEF.fg;g('tcAct').value=t.act||T.DEF.act;
+        el.querySelectorAll('[data-main]').forEach(b=>{const on=b.dataset.main===(t.main||T.DEF.main).toUpperCase();b.setAttribute('aria-pressed',String(on));b.style.boxShadow=on?'0 0 0 3px var(--card),0 0 0 5px var(--fg)':''})};
       load();
+      const pick=v=>{T.set({main:v.toUpperCase()});load()};
+      el.querySelectorAll('[data-main]').forEach(b=>b.onclick=()=>pick(b.dataset.main));
+      g('tcMain').addEventListener('input',()=>pick(g('tcMain').value));
       [['tcBg','bg'],['tcFg','fg'],['tcAct','act']].forEach(x=>g(x[0]).addEventListener('input',()=>{const t=T.get();t[x[1]]=g(x[0]).value;T.set(t)}));
-      el.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{const t=T.get();t.bg=b.dataset.bg;T.set(t);load()});
       g('tcReset').onclick=()=>{LL.put(T.K,'');T.apply();load();toast('ပုံမှန်အရောင် ပြန်ထားပြီးပါပြီ')};
     }});
 }
@@ -3308,7 +3338,7 @@ function settingsSheet(){
      +'<div class="field"><label class="lbl"><input type="checkbox" id="sSign"'+(S.signBox!==false?' checked':'')+'> A4 တွင် လက်မှတ်နေရာ ပြမည်</label></div>'
      +'<div class="rowf"><button type="button" class="btn s" id="sPrev">'+ico('eye')+'နမူနာ ကြည့်မည်</button></div>'
      +'</div><div class="spage" data-pg="account" hidden>'
-     +'<div class="sec-t">အရောင်</div><div class="rowf" style="margin-bottom:6px"><button type="button" class="btn s" id="sColor">'+ico('sliders')+'Tab / စာသား အရောင် ချိန်းမည်</button></div>'
+     +'<div class="sec-t">အရောင်</div><div class="rowf" style="margin-bottom:6px"><button type="button" class="btn s" id="sColor">'+ico('sliders')+'Theme အရောင် ချိန်းမည်</button></div>'
       +'<div class="sec-t">အကောင့်</div><div class="rowf"><button type="button" class="btn s" id="sAcc">'+ico('users')+'အကောင့်များ စီမံမည်'+(pendingList().length?' ('+pendingList().length+' ခွင့်ပြုရန်)':'')+'</button><button type="button" class="btn s out" id="sOut">'+ico('logout')+'ထွက်မည်</button></div>'
      +(Auth.owner()?'<div class="sec-t">ခွင့်ပြုချက်</div><label class="swrow" style="border-top:0;padding:6px 0"><span class="swl">'+ico('eye')+'<span>Cashier ကို ဝယ်ဈေး ကြည့်ခွင့်ပေးမည်</span></span><input type="checkbox" class="sw" id="sCashCost"'+(S.cashierCost===false?'':' checked')+'></label><p class="sub" style="margin:0 0 8px">ပိတ်ထားလျှင် Cashier ဘက်တွင် ဝယ်ဈေး မပေါ်ပါ၊ ပစ္စည်းအဝင်လည်း မှတ်၍ မရပါ။</p>':'')
      +'</div><div class="spage" data-pg="money" hidden>'
@@ -4065,7 +4095,7 @@ function nameSheet(){
       paintChrome();c.close();toast('အမည် ပြောင်းပြီးပါပြီ');
     }}});
 }
-function mySheet(){Sheet.open({title:'ကျွန်ုပ်၏ အကောင့်',small:true,body:'<p class="msg"><b>'+esc(Auth.me.name)+'</b>'+(Auth.me.device?'':' · @'+esc(Auth.me.username))+'<br>'+(Auth.owner()?'ဆိုင်ပိုင်ရှင်':'ငွေကိုင်')+'</p>',footer:'<button class="btn block" id="myNm" style="margin-bottom:8px">အမည် ပြောင်းမည်</button>'+'<button class="btn block" id="myClr" style="margin-bottom:8px">'+ico('sliders')+'Tab / စာသား အရောင် ချိန်းမည်</button>'+'<button class="btn block" id="myPrn" style="margin-bottom:8px">'+ico('print')+'Printer ချိတ်ဆက်ရန်</button><div class="row2">'+(Auth.me.device?'':'<button class="btn" id="myPw">စကားဝှက်ပြောင်းမည်</button>')+'<button class="btn out" id="myOut">ထွက်မည်</button></div>',
+function mySheet(){Sheet.open({title:'ကျွန်ုပ်၏ အကောင့်',small:true,body:'<p class="msg"><b>'+esc(Auth.me.name)+'</b>'+(Auth.me.device?'':' · @'+esc(Auth.me.username))+'<br>'+(Auth.owner()?'ဆိုင်ပိုင်ရှင်':'ငွေကိုင်')+'</p>',footer:'<button class="btn block" id="myNm" style="margin-bottom:8px">အမည် ပြောင်းမည်</button>'+'<button class="btn block" id="myClr" style="margin-bottom:8px">'+ico('sliders')+'Theme အရောင် ချိန်းမည်</button>'+'<button class="btn block" id="myPrn" style="margin-bottom:8px">'+ico('print')+'Printer ချိတ်ဆက်ရန်</button><div class="row2">'+(Auth.me.device?'':'<button class="btn" id="myPw">စကားဝှက်ပြောင်းမည်</button>')+'<button class="btn out" id="myOut">ထွက်မည်</button></div>',
   onMount(el){const on=(s,f)=>{const n=el.querySelector(s);if(n)n.onclick=f};on('#myNm',()=>nameSheet());on('#myPrn',()=>printerSheet());on('#myClr',()=>colorSheet());on('#myPw',()=>pwSheet(Auth.me));on('#myOut',()=>Auth.out())}})}
 function accountsSheet(){
   const body=()=>(pendingList().length?'<div class="sec-t" style="margin-top:0">ခွင့်ပြုချက် စောင့်နေသူများ</div>'+pendingList().map(a=>'<div class="rowf" style="justify-content:space-between;padding:8px 0"><div style="min-width:0"><div class="nm">'+esc(a.name)+'</div><div class="sub">'+esc(a.phone||'')+'</div></div><div class="rowf"><button class="btn pri s" data-ap="'+a.id+'">'+ico('check','s')+'ခွင့်ပြုမည်</button><button class="btn s out" data-rj="'+a.id+'">ပယ်မည်</button></div></div>').join('')+'<div style="height:10px"></div>':'')+'<p class="sub">ငွေကိုင်သည် အကောင့်အသစ်ဖွင့်ရန် ဤဖိတ်ကြားကုဒ်ကို သုံးရပါမည်</p><div class="rowf" style="margin:6px 0 12px;justify-content:space-between"><b style="font-size:24px;letter-spacing:.14em">'+esc(Store.d.settings.inviteCode||'—')+'</b><button class="btn s" id="acNew">ကုဒ်အသစ်</button></div>'
@@ -4374,6 +4404,49 @@ async function reopenDay(date,ok){
 }
 function viewReports(){const o=Auth.owner();return closeCardHTML()+(o?viewHome('top'):'')+dashBody()+(o?viewHome('bottom'):'')}
 function prodAgg(list){const o={};list.forEach(v=>v.items.forEach(i=>{const r=o[i.pid]||(o[i.pid]={pid:i.pid,name:i.name,qty:0,amt:0});r.qty+=i.qty;r.amt+=i.price*i.qty}));return Object.values(o).sort((a,b)=>b.amt-a.amt||b.qty-a.qty)}
+/* ---- ပစ္စည်းတစ်ခုကို ဘယ်သူတွေ ဝယ်သွားလဲ ---- */
+function itemBuyers(pid,name){
+  const p=Store.get('products',pid),title=p?p.name:(name||'ပစ္စည်း'),unit=(p&&p.unit)||'ခု';
+  const match=i=>i.pid===pid||(!p&&String(pid).indexOf('cu')===0&&dupKey(i.name)===dupKey(title));
+  let range='all';
+  const body=()=>{
+    const t=today(),g={};let qty=0,amt=0;
+    Sel.vouchers().forEach(v=>{
+      if(range==='today'&&v.date!==t)return;
+      if(range==='month'&&String(v.date).slice(0,7)!==t.slice(0,7))return;
+      let q=0,a=0;(v.items||[]).forEach(i=>{if(match(i)){const n=Number(i.qty)||0;q+=n;a+=(Number(i.price)||0)*n}});
+      if(!q)return;
+      const key=v.customerId||'';
+      const r=g[key]||(g[key]={id:key,name:key?Sel.cname(v):'ဧည့်သည်',qty:0,amt:0,list:[]});
+      r.qty+=q;r.amt+=a;r.list.push({v:v,q:q,a:a});qty+=q;amt+=a;
+    });
+    const rows=Object.values(g).sort((a,b)=>b.qty-a.qty||b.amt-a.amt);
+    return '<div class="seg" role="group" style="margin-bottom:10px">'+[['all','အားလုံး'],['month','ဤလ'],['today','ယနေ့']].map(o=>'<button type="button" data-r="'+o[0]+'" aria-pressed="'+(range===o[0])+'">'+o[1]+'</button>').join('')+'</div>'
+      +(rows.length?'<div class="stat"><span>ရောင်းရ <b>'+ks(qty)+'</b> '+esc(unit)+'</span><span>ငွေ <b>'+ks(amt)+'</b> ကျပ်</span></div><p class="sub" style="margin-bottom:6px">ဘောက်ချာကို နှိပ်လျှင် အသေးစိတ် ဖွင့်ပါမည်</p>'
+        +rows.map(r=>{const c=r.id&&Store.get('customers',r.id);return '<details open style="border-top:1px solid var(--line);padding:9px 0"><summary style="cursor:pointer"><b>'+esc(r.name)+'</b>'+(c&&c.phone?' <span class="sub">'+esc(c.phone)+'</span>':'')+'<div class="sub">'+ks(r.qty)+' '+esc(unit)+' · '+ks(r.amt)+' ကျပ် · '+r.list.length+' ကြိမ်</div></summary>'
+          +r.list.map(x=>'<button type="button" class="li" data-v="'+x.v.id+'" style="width:100%"><div class="mid"><div class="nm">#'+esc(x.v.no)+' · '+fmtD(x.v.date)+'</div><div class="sub">'+ks(x.q)+' '+esc(unit)+' · '+ks(x.a)+' ကျပ်'+(x.v.byName?' · '+esc(x.v.byName):'')+'</div></div><div class="end" aria-hidden="true">›</div></button>').join('')+'</details>'}).join('')
+      :emptyBox('box','ဝယ်ယူသူ မရှိသေးပါ'));
+  };
+  Sheet.open({title:title+' — ဝယ်သူများ',body:body(),onMount(el,ctl){
+    ctl.body.addEventListener('click',e=>{
+      const r=e.target.closest('[data-r]');if(r){range=r.dataset.r;ctl.setBody(body());return}
+      const v=e.target.closest('[data-v]');if(v)voucherSheet(v.dataset.v);
+    });
+  }});
+}
+function itemPicker(){
+  const all=Store.list('products').sort((a,b)=>COLL.compare(String(a.name),String(b.name)));
+  Sheet.open({title:'ပစ္စည်း ရွေးပါ',
+    body:'<div class="search" style="margin-bottom:10px"><span aria-hidden="true">'+ico('search')+'</span><input class="inp" id="ipQ" placeholder="ပစ္စည်းအမည် / ကုဒ် / Barcode" aria-label="ရှာမည်"></div><div id="ipL"></div>',
+    onMount(el){
+      const q=el.querySelector('#ipQ'),box=el.querySelector('#ipL');
+      const paint=()=>{const t=q.value.trim().toLowerCase();const l=all.filter(p=>!t||(p.name+' '+(p.sku||'')+' '+(p.barcode||'')).toLowerCase().indexOf(t)>=0);
+        box.innerHTML=l.length?l.map(p=>'<button type="button" class="li" data-p="'+p.id+'" style="width:100%"><div class="mid"><div class="nm">'+esc(p.name)+'</div></div><div class="end" aria-hidden="true">›</div></button>').join(''):'<p class="sub">ပစ္စည်း မတွေ့ပါ</p>'};
+      q.oninput=paint;paint();
+      box.onclick=e=>{const b=e.target.closest('[data-p]');if(b)itemBuyers(b.dataset.p)};
+    }});
+}
+const buyersBtn='<button type="button" class="btn s" data-act="item-picker" style="margin-bottom:8px">ပစ္စည်းရွေး၍ ဝယ်သူများ ကြည့်မည်</button>';
 function prodRankCard(vs,rr,ap,cutoff,tEnd){
   const sh=(ds,k)=>{const d=parseD(ds);d.setDate(d.getDate()+k);return dstr(d)};
   let pc,pt;
@@ -4394,9 +4467,9 @@ function prodRankCard(vs,rr,ap,cutoff,tEnd){
     if(d<0)return '<span style="'+bd+';color:var(--red)">▼ '+(-d)+'</span>';
     return '<span class="sub" style="font-weight:700">–</span>';
   };
-  return '<section class="card"><div class="card-h"><h3>အရောင်းရဆုံး ပစ္စည်းများ (Rank)</h3></div>'
+  return '<section class="card"><div class="card-h"><h3>အရောင်းရဆုံး ပစ္စည်းများ (Rank)</h3></div>'+buyersBtn
    +(hasPrev?'<div class="sub" style="margin:-4px 0 6px">▲▼ = ယခင်ကာလနှင့် နှိုင်းယှဉ်</div>':'')
-   +(cur.length?cur.map((r,i)=>'<div style="padding:8px 0;border-top:1px solid var(--line)"><div class="rowf" style="justify-content:space-between;flex-wrap:nowrap;gap:8px"><div style="display:flex;align-items:center;gap:10px;min-width:0"><div class="rk"'+(i===0?' style="background:var(--pri);color:var(--pri-fg)"':'')+'>'+(i+1)+'</div><div class="nm" style="min-width:0">'+esc(r.name)+'</div></div><div style="display:flex;align-items:center;gap:8px;flex:none">'+arrow(r,i)+'<div class="num"><b>'+ks(r.amt)+'</b> <span class="sub">ကျပ်</span></div></div></div><div class="sub">'+ks(r.qty)+' ခု ရောင်းရသည်</div><div class="meter"><i style="width:'+Math.max(3,r.amt/mx*100)+'%"></i></div></div>').join(''):emptyBox('box','ဤကာလအတွင်း ရောင်းချမှု မရှိပါ'))
+   +(cur.length?cur.map((r,i)=>'<div data-act="item-buyers" data-id="'+esc(r.pid)+'" data-name="'+esc(r.name)+'" role="button" tabindex="0" style="cursor:pointer;padding:8px 0;border-top:1px solid var(--line)"><div class="rowf" style="justify-content:space-between;flex-wrap:nowrap;gap:8px"><div style="display:flex;align-items:center;gap:10px;min-width:0"><div class="rk"'+(i===0?' style="background:var(--pri);color:var(--pri-fg)"':'')+'>'+(i+1)+'</div><div class="nm" style="min-width:0">'+esc(r.name)+'</div></div><div style="display:flex;align-items:center;gap:8px;flex:none">'+arrow(r,i)+'<div class="num"><b>'+ks(r.amt)+'</b> <span class="sub">ကျပ်</span></div></div></div><div class="sub">'+ks(r.qty)+' ခု ရောင်းရသည်</div><div class="meter"><i style="width:'+Math.max(3,r.amt/mx*100)+'%"></i></div></div>').join(''):emptyBox('box','ဤကာလအတွင်း ရောင်းချမှု မရှိပါ'))
    +'</section>';
 }
 function payList(cutoff,t){const o=[];Store.list('vouchers').forEach(v=>(v.payments||[]).forEach(p=>{const d=dstr(new Date(p.at));if((!cutoff||d>=cutoff)&&d<=t)o.push({v:v,p:p,d:d})}));return o}
@@ -4566,7 +4639,7 @@ function dashBody(){
   const vs=Sel.vouchers().filter(v=>(!cutoff||v.date>=cutoff)&&v.date<=t);
   const m={};vs.forEach(v=>{if(!v.customerId)return;const r=m[v.customerId]||(m[v.customerId]={id:v.customerId,spent:0,n:0,due:0});r.spent+=v.total;r.n++;r.due+=Sel.rem(v)});
   const top=Object.values(m).sort((a,b)=>b.spent-a.spent).slice(0,10),mx=top.length?top[0].spent||1:1;
-  const pm={};vs.forEach(v=>v.items.forEach(i=>{const r=pm[i.pid]||(pm[i.pid]={name:i.name,qty:0,amt:0});r.qty+=i.qty;r.amt+=i.price*i.qty}));
+  const pm={};vs.forEach(v=>v.items.forEach(i=>{const r=pm[i.pid]||(pm[i.pid]={pid:i.pid,name:i.name,qty:0,amt:0});r.qty+=i.qty;r.amt+=i.price*i.qty}));
   const tp=Object.values(pm).sort((a,b)=>b.amt-a.amt).slice(0,5),pmx=tp.length?tp[0].amt||1:1;
   const sales=vs.reduce((a,v)=>a+v.total,0),paidSum=vs.reduce((a,v)=>a+(v.paid||0),0);
   const exL=Store.list('expenses').filter(e=>(!cutoff||e.date>=cutoff)&&e.date<=t),ex=exL.reduce((a,e)=>a+e.amount,0);
@@ -4587,8 +4660,8 @@ function dashBody(){
    +dashCharts(vs,cutoff,t,sales,paidSum,isDay)
    +(cash?'':'<section class="card"><div class="card-h"><h3>ဝယ်ယူမှုအများဆုံး ဖောက်သည်များ စာရင်း</h3></div>'
    +(top.length?'<div>'+top.map((r,i)=>{const c=Store.get('customers',r.id),v0=vs.find(v=>v.customerId===r.id);return '<button class="rank" data-act="open-customer" data-id="'+r.id+'"><div class="rk">'+(i+1)+'</div><div style="flex:1;min-width:0"><div class="nm">'+esc(c?c.name:(v0?v0.customerName:'ဖောက်သည်'))+'</div><div class="sub">ဘောက်ချာ '+r.n+' စောင်'+(r.due>0?' · ကြွေး '+ks(r.due):'')+'</div><div class="meter"><i style="width:'+Math.max(3,r.spent/mx*100)+'%"></i></div></div><div class="num" style="text-align:right;flex:none"><b>'+ks(r.spent)+'</b><div class="sub">ကျပ်</div></div></button>'}).join('')+'</div>':emptyBox('users','ဤကာလအတွင်း ဖောက်သည် ဝယ်ယူမှု မရှိပါ'))+'</section>')
-   +(Auth.owner()?prodRankCard(vs,rr,ap,cutoff,tEnd):('<section class="card"><div class="card-h"><h3>အရောင်းရဆုံး ပစ္စည်းများ</h3></div>'
-   +(tp.length?tp.map(r=>'<div style="padding:8px 0;border-top:1px solid var(--line)"><div class="rowf" style="justify-content:space-between;flex-wrap:nowrap"><div class="nm" style="min-width:0">'+esc(r.name)+'</div><div class="num" style="flex:none"><b>'+ks(r.amt)+'</b> <span class="sub">ကျပ်</span></div></div><div class="sub">'+ks(r.qty)+' ခု ရောင်းရသည်</div><div class="meter"><i style="width:'+Math.max(3,r.amt/pmx*100)+'%"></i></div></div>').join(''):emptyBox('box','ဤကာလအတွင်း ရောင်းချမှု မရှိပါ'))+'</section>'));
+   +(Auth.owner()?prodRankCard(vs,rr,ap,cutoff,tEnd):('<section class="card"><div class="card-h"><h3>အရောင်းရဆုံး ပစ္စည်းများ</h3></div>'+buyersBtn
+   +(tp.length?tp.map(r=>'<div data-act="item-buyers" data-id="'+esc(r.pid)+'" data-name="'+esc(r.name)+'" role="button" tabindex="0" style="cursor:pointer;padding:8px 0;border-top:1px solid var(--line)"><div class="rowf" style="justify-content:space-between;flex-wrap:nowrap"><div class="nm" style="min-width:0">'+esc(r.name)+'</div><div class="num" style="flex:none"><b>'+ks(r.amt)+'</b> <span class="sub">ကျပ်</span></div></div><div class="sub">'+ks(r.qty)+' ခု ရောင်းရသည်</div><div class="meter"><i style="width:'+Math.max(3,r.amt/pmx*100)+'%"></i></div></div>').join(''):emptyBox('box','ဤကာလအတွင်း ရောင်းချမှု မရှိပါ'))+'</section>'));
 }
 
 /* ================= App shell ================= */
@@ -4673,7 +4746,7 @@ const ACT={
   'refresh':()=>doRefresh(),
   'new-label':()=>labelSheet(null),
   'goto':t=>{if(t.dataset.vstatus){F.vStatus=t.dataset.vstatus;F.vRange='all';F.vQuery=''}App.go(t.dataset.tab)},
-  'seg':t=>{const k=t.dataset.key;if(k==='pmode')return;F[k]=t.dataset.val;App.paint(false)},
+  'seg':t=>{const k=t.dataset.key;if(k==='pmode')return;F[k]=t.dataset.val;F[k+'Open']=false;App.paint(false)},
   'settings':()=>Auth.owner()?settingsSheet():mySheet(),
   'demo-load':()=>loadDemo(),
   'open-voucher':t=>voucherSheet(t.dataset.id),
@@ -4684,6 +4757,7 @@ const ACT={
   'scan-cart':()=>scanSheet(posScan,true),
   'stock-in':()=>stockInSheet(),
   'edit-product':t=>{if(Auth.owner())productSheet(t.dataset.id)},
+  'cat-toggle':t=>{const k=t.dataset.key+'Open';F[k]=!F[k];App.paint(false)},
   'cat-assign':()=>{if(Auth.owner())catAssignSheet()},
   'sell-with':t=>{Cart.customerId=t.dataset.id;Sheet.stack.slice().forEach(s=>s.close());App.go('sell');toast('ဖောက်သည် ရွေးပြီးပါပြီ — ပစ္စည်းများ ထည့်ပါ')},
   'add-cart':t=>{window._justAdded=t.dataset.id;clearTimeout(window._jat);window._jat=setTimeout(()=>{window._justAdded=null},600);if(Cart.add(t.dataset.id)){t.classList.remove('added');void t.offsetWidth;t.classList.add('added');redrawCart()}},
@@ -4712,6 +4786,8 @@ const ACT={
     if(F[k+'Range']==='day')nd=addDays(ad,d);else if(F[k+'Range']==='year')nd=dstr(new Date(p[0]+d,p[1]-1,Math.min(p[2],28)));else nd=dstr(new Date(p[0],p[1]-1+d,1));
     if(nd>t0)nd=t0;F[k+'Date']=nd;App.paint(false)},
   'view-product':t=>productView(t.dataset.id),
+  'item-buyers':t=>itemBuyers(t.dataset.id,t.dataset.name),
+  'item-picker':()=>itemPicker(),
   'bc-auto':()=>bcAutoSheet(),
   'bc-one':t=>{const id=t.dataset.id;if(bcAssign([id]).length){App.paint(false);bcAutoSheet(id)}},
   'scan-stock':()=>scanSheet(code=>{const p=BC.find(code);
